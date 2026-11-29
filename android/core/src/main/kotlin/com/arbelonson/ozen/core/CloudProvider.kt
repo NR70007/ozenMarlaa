@@ -48,6 +48,12 @@ enum class CloudProvider(val rawValue: String) {
     val models: List<String>
         get() = if (this == OpenRouter) CloudSpeech.models else listOf(defaultModel)
 
+    /** Whether [model] may be sent to this service: Gemini takes any model its key lists. */
+    fun offers(model: String): Boolean = when (this) {
+        Gemini -> GeminiSpeech.offers(model)
+        else -> models.contains(model)
+    }
+
     val defaultModel: String
         get() = when (this) {
             Soniox -> SonioxSpeech.model

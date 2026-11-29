@@ -180,4 +180,58 @@ class GeminiSpeechTest {
         assertEquals("com.arbelonson.ozen.cloud.gemini", CloudProvider.Gemini.keychainService)
         assertTrue(CloudProvider.Gemini.livePasses && !CloudProvider.Gemini.streams)
     }
+
+    @Test
+    fun `a general Gemini model gets the audio and written instructions through generateContent, with the same key`() {
+        val wav = byteArrayOf(1, 2, 3)
+        val request = GeminiSpeech.request("gemini-3.8-flash", "k", wav, "mn", listOf("Болд"))
+        assertEquals("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", request.url.toString())
+        assertEquals("k", request.headers["x-goog-api-key"])
+        val body = geminiSent(request)
+        val parts = body.getValue("contents").jsonArray[0].jsonObject.getValue("parts").jsonArray
+        val prompt = parts[0].jsonObject.getValue("text").jsonPrimitive.content
+        assertTrue(prompt.contains("Mongolian (in Mongolian Cyrillic letters)"), prompt)
+        assertTrue(prompt.contains("Болд"), prompt)
+        val audio = parts[1].jsonObject.getValue("inline_data").jsonObject
+        assertEquals("audio/wav", audio.getValue("mime_type").jsonPrimitive.content)
+        assertContentEquals(wav, Base64.getDecoder().decode(audio.getValue("data").jsonPrimitive.content))
+        assertEquals("https://generativelanguage.googleapis.com/v1beta/interactions", GeminiSpeech.request(GeminiSpeech.MODEL, "k", wav, "mn", emptyList()).url.toString())
+    }
+
+    @Test
+    fun `generateContent's answer is the first candidate's text, without the model's thinking`() {
+        val reply = """{"candidates":[{"content":{"role":"model","parts":[{"text":"thinking","thought":true},{"text":"Сайн "},{"text":"байна уу"}]}}]}"""
+        assertEquals("Сайн байна уу", GeminiSpeech.transcript(CloudHTTPResponse(200, reply.toByteArray())))
+        assertEquals("", GeminiSpeech.transcript(CloudHTTPResponse(200, """{"candidates":[],"promptFeedback":{}}""".toByteArray())))
+    }
+
+    @Test
+    fun `the model list keeps the general Gemini models that write text, newest first`() {
+        val reply = """{"models":[
+            {"name":"models/gemini-3.1-flash-lite","displayName":"Gemini 3.1 Flash-Lite","supportedGenerationMethods":["generateContent","countTokens"]},
+            {"name":"models/gemini-3.8-flash","displayName":"Gemini 3.8 Flash","supportedGenerationMethods":["generateContent"]},
+            {"name":"models/gemini-3.5-transcribe","displayName":"Transcribe","supportedGenerationMethods":["generateContent"]},
+            {"name":"models/gemini-embedding-2","supportedGenerationMethods":["embedContent"]},
+            {"name":"models/gemini-3.8-flash-image","supportedGenerationMethods":["generateContent"]},
+            {"name":"models/gemini-3.8-flash-tts","supportedGenerationMethods":["generateContent"]},
+            {"name":"models/imagen-5","supportedGenerationMethods":["predict"]}
+        ]}"""
+        assertEquals(
+            listOf(GeminiSpeech.Model("gemini-3.8-flash", "Gemini 3.8 Flash"), GeminiSpeech.Model("gemini-3.1-flash-lite", "Gemini 3.1 Flash-Lite")),
+            GeminiSpeech.models(CloudHTTPResponse(200, reply.toByteArray())),
+        )
+        assertEquals(emptyList(), GeminiSpeech.models(CloudHTTPResponse(403, ByteArray(0))))
+        assertEquals("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000", GeminiSpeech.modelsRequest("k").url.toString())
+    }
+
+    @Test
+    fun `a Gemini model chosen in Settings is the one sent, and one from another service falls back to the transcription model`() {
+        val settings = AppSettings.default
+        settings.cloudProvider = CloudProvider.Gemini
+        settings.cloudModel = "gemini-3.8-flash"
+        assertEquals("gemini-3.8-flash", settings.chosenCloudModel)
+        settings.cloudModel = CloudSpeech.ACCURATE_MODEL
+        assertEquals(GeminiSpeech.MODEL, settings.chosenCloudModel)
+        assertFalse(GeminiSpeech.offers("gemini-x/../keys"))
+    }
 }

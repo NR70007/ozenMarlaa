@@ -257,7 +257,7 @@ object CloudSpeech {
     private val languageNames = mapOf(
         "he" to "Hebrew", "en" to "English", "ar" to "Arabic", "ru" to "Russian", "fr" to "French",
         "es" to "Spanish", "am" to "Amharic", "de" to "German", "it" to "Italian", "pt" to "Portuguese",
-        "uk" to "Ukrainian", "zh" to "Chinese", "hi" to "Hindi", "mn" to "Mongolian",
+        "uk" to "Ukrainian", "zh" to "Chinese", "hi" to "Hindi", "mn" to "Mongolian (in Mongolian Cyrillic letters)",
     )
 }
 

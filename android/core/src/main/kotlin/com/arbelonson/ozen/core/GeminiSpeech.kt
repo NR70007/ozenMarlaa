@@ -27,7 +27,93 @@ object GeminiSpeech {
     )
     internal const val MAXIMUM_TERMS = 100
 
-    fun request(model: String, apiKey: String, wav: ByteArray, languageCode: String, vocabulary: List<String>): CloudHTTPRequest {
+    /**
+     * Whether [model] is a name to send to Google: the transcription model,
+     * or any general Gemini model the key lists (see [modelsRequest]).
+     */
+    fun offers(model: String): Boolean = model == MODEL || (model.startsWith("gemini-") && model.none { it == '/' || it.isWhitespace() })
+
+    fun request(model: String, apiKey: String, wav: ByteArray, languageCode: String, vocabulary: List<String>): CloudHTTPRequest =
+        if (model == MODEL) transcriptionRequest(model, apiKey, wav, languageCode, vocabulary) else generateRequest(model, apiKey, wav, languageCode, vocabulary)
+
+    /**
+     * A general Gemini model gets the audio with the same written
+     * instructions OpenRouter's models get ([CloudSpeech.prompt]), through
+     * Google's own generateContent, with the same key as the transcription
+     * model.
+     */
+    fun generateRequest(model: String, apiKey: String, wav: ByteArray, languageCode: String, vocabulary: List<String>): CloudHTTPRequest {
+        val body = buildJsonObject {
+            put(
+                "contents",
+                buildJsonArray {
+                    add(
+                        buildJsonObject {
+                            put("role", "user")
+                            put(
+                                "parts",
+                                buildJsonArray {
+                                    add(buildJsonObject { put("text", CloudSpeech.prompt(languageCode, vocabulary)) })
+                                    add(
+                                        buildJsonObject {
+                                            put(
+                                                "inline_data",
+                                                buildJsonObject {
+                                                    put("mime_type", "audio/wav")
+                                                    put("data", Base64.getEncoder().encodeToString(wav))
+                                                },
+                                            )
+                                        },
+                                    )
+                                },
+                            )
+                        },
+                    )
+                },
+            )
+            put("generationConfig", buildJsonObject { put("temperature", 0) })
+        }
+        return CloudHTTPRequest(
+            url = URI("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent"),
+            method = "POST",
+            headers = mapOf("x-goog-api-key" to apiKey, "Content-Type" to "application/json"),
+            body = body.toString().toByteArray(Charsets.UTF_8),
+            timeoutSeconds = 20.0,
+        )
+    }
+
+    /** The models the key may use, for the model list in Settings. */
+    fun modelsRequest(apiKey: String): CloudHTTPRequest = CloudHTTPRequest(
+        url = URI("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000"),
+        headers = mapOf("x-goog-api-key" to apiKey),
+        timeoutSeconds = 10.0,
+    )
+
+    /** A model Settings can offer: its code and the name Google gives it. */
+    data class Model(val id: String, val name: String)
+
+    private val notForSpeech = listOf("embed", "image", "imagen", "tts", "live", "native-audio", "robotics", "computer-use", "veo", "aqa")
+
+    /**
+     * The general Gemini models in Google's list that answer generateContent,
+     * newest first by name; image, speech-out, live and embedding models
+     * can't write captions. Empty when the reply can't be read.
+     */
+    fun models(response: CloudHTTPResponse): List<Model> {
+        if (response.status !in 200..299) return emptyList()
+        val reply = runCatching { Json.parseToJsonElement(String(response.body, Charsets.UTF_8)) as? JsonObject }.getOrNull() ?: return emptyList()
+        val list = reply["models"] as? JsonArray ?: return emptyList()
+        return list.mapNotNull { entry ->
+            val model = entry as? JsonObject ?: return@mapNotNull null
+            val id = (model["name"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.removePrefix("models/") ?: return@mapNotNull null
+            val methods = (model["supportedGenerationMethods"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.content }.orEmpty()
+            if (!offers(id) || id == MODEL || "generateContent" !in methods || notForSpeech.any { it in id }) return@mapNotNull null
+            val name = (model["displayName"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() } ?: id
+            Model(id, name)
+        }.distinctBy { it.id }.sortedByDescending { it.id }
+    }
+
+    private fun transcriptionRequest(model: String, apiKey: String, wav: ByteArray, languageCode: String, vocabulary: List<String>): CloudHTTPRequest {
         val terms = VocabularyHints.normalized(vocabulary).take(MAXIMUM_TERMS)
         val config = buildJsonObject {
             languageTags[languageCode]?.let { tag -> put("language_codes", buildJsonArray { add(JsonPrimitive(tag)) }) }
@@ -60,6 +146,7 @@ object GeminiSpeech {
 
     fun transcript(response: CloudHTTPResponse): String {
         if (response.status !in 200..299) throw failure(response)
+        generatedText(response.body)?.let { return it }
         val steps = try {
             readSteps(response.body)
         } catch (_: ReplyUnreadable) {
@@ -85,6 +172,23 @@ object GeminiSpeech {
         402 -> CloudSpeechError.OutOfCredit
         429 -> CloudSpeechError.RateLimited
         else -> CloudSpeechError.ServerTrouble(response.status)
+    }
+
+    /**
+     * generateContent's answer: the text parts of the first candidate,
+     * leaving out the model's thinking. Null when the reply is not one
+     * (the transcription model answers with steps instead).
+     */
+    private fun generatedText(body: ByteArray): String? {
+        val reply = runCatching { Json.parseToJsonElement(String(body, Charsets.UTF_8)) as? JsonObject }.getOrNull() ?: return null
+        if ("candidates" !in reply && "promptFeedback" !in reply) return null
+        val candidate = (reply["candidates"] as? JsonArray)?.firstOrNull() as? JsonObject ?: return ""
+        val parts = ((candidate["content"] as? JsonObject)?.get("parts") as? JsonArray) ?: return ""
+        return parts.joinToString("") { item ->
+            val part = item as? JsonObject ?: return@joinToString ""
+            if ((part["thought"] as? JsonPrimitive)?.content == "true") return@joinToString ""
+            (part["text"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: ""
+        }
     }
 
     fun keyCheckRequest(apiKey: String): CloudHTTPRequest =

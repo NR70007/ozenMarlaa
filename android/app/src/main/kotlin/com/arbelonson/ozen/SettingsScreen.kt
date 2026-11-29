@@ -179,6 +179,7 @@ import com.arbelonson.ozen.core.SpokenLanguageNote
 import com.arbelonson.ozen.core.WordFix
 import com.arbelonson.ozen.core.CloudSpeech
 import com.arbelonson.ozen.core.DisplayPreferences
+import com.arbelonson.ozen.core.GeminiSpeech
 import com.arbelonson.ozen.core.HomeServer
 import com.arbelonson.ozen.core.HomeServerCheck
 import com.arbelonson.ozen.core.KeywordAlert
@@ -658,10 +659,15 @@ private fun CloudSection(engineSettings: EngineSettings, current: AppSettings, k
         }
     }
 
+    // Google Gemini is the one cloud service this build offers: it is the
+    // one that writes Mongolian well. The others stay in the code.
+    LaunchedEffect(service) { if (service != CloudProvider.Gemini) engineSettings.chooseCloudService(CloudProvider.Gemini) }
+    val geminiModels by engineSettings.geminiModels.collectAsStateWithLifecycle()
+    LaunchedEffect(service, hasKey) { if (hasKey) engineSettings.loadGeminiModels() }
     SectionHeader(tr("תמלול בענן", "Cloud transcription"))
     GroupLabel(tr("שירות", "Service"))
     SettingsGroup(modifier = Modifier.selectableGroup()) {
-        for (provider in CloudProvider.entries) {
+        for (provider in listOf(CloudProvider.Gemini)) {
             item { ChoiceRow(provider.displayName, null, selected = provider == service) { engineSettings.chooseCloudService(provider) } }
         }
     }
@@ -744,6 +750,18 @@ private fun CloudSection(engineSettings: EngineSettings, current: AppSettings, k
             },
             dismissButton = { TextButton(onClick = { confirmingDelete = false }) { Text(tr("ביטול", "Cancel")) } },
         )
+    }
+    if (service == CloudProvider.Gemini) {
+        GroupLabel(tr("מודל", "Model"))
+        SettingsGroup(modifier = Modifier.selectableGroup()) {
+            item { ChoiceRow(EngineSettings.cloudModelName(GeminiSpeech.MODEL), null, selected = current.chosenCloudModel == GeminiSpeech.MODEL) { engineSettings.chooseCloudModel(GeminiSpeech.MODEL) } }
+            val listed = geminiModels.ifEmpty {
+                current.chosenCloudModel.takeIf { it != GeminiSpeech.MODEL }?.let { listOf(GeminiSpeech.Model(it, it)) }.orEmpty()
+            }
+            for (model in listed) {
+                item { ChoiceRow(model.name, model.id, selected = model.id == current.chosenCloudModel) { engineSettings.chooseCloudModel(model.id) } }
+            }
+        }
     }
     if (service == CloudProvider.OpenRouter) {
         GroupLabel(tr("מודל", "Model"))

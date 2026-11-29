@@ -210,7 +210,7 @@ public enum CloudSpeech {
     private static let languageNames = [
         "he": "Hebrew", "en": "English", "ar": "Arabic", "ru": "Russian", "fr": "French",
         "es": "Spanish", "am": "Amharic", "de": "German", "it": "Italian", "pt": "Portuguese",
-        "uk": "Ukrainian", "zh": "Chinese", "hi": "Hindi", "mn": "Mongolian",
+        "uk": "Ukrainian", "zh": "Chinese", "hi": "Hindi", "mn": "Mongolian (in Mongolian Cyrillic letters)",
     ]
 }
 

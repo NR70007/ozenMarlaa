@@ -524,7 +524,7 @@ class AppSettings(
      * to this one.
      */
     val chosenCloudModel: String
-        get() = if (cloudProvider.models.contains(cloudModel)) cloudModel else cloudProvider.defaultModel
+        get() = if (cloudProvider.offers(cloudModel)) cloudModel else cloudProvider.defaultModel
 
     /**
      * The model [engine] runs with these settings, which need not be the

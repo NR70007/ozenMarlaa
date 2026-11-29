@@ -5,6 +5,7 @@ import com.arbelonson.ozen.core.CloudHTTP
 import com.arbelonson.ozen.core.CloudKeyCheck
 import com.arbelonson.ozen.core.CloudProvider
 import com.arbelonson.ozen.core.CloudSpeech
+import com.arbelonson.ozen.core.GeminiSpeech
 import com.arbelonson.ozen.core.HomeServer
 import com.arbelonson.ozen.core.HomeServerCheck
 import com.arbelonson.ozen.core.TranscriptionEngineKind
@@ -80,6 +81,22 @@ class EngineSettings(
         if (settings.current.value.cloudModel == model) return
         settings.change { it.cloudModel = model }
         if (cloudIsTheEngine) restart()
+    }
+
+    private val geminiModelsState = MutableStateFlow<List<GeminiSpeech.Model>>(emptyList())
+
+    /** The general Gemini models the saved key may use, as Google listed them; empty until it answers. */
+    val geminiModels: StateFlow<List<GeminiSpeech.Model>> = geminiModelsState.asStateFlow()
+
+    /** Asks Google which models the saved Gemini key may use, for the model list under the key. */
+    fun loadGeminiModels() {
+        if (provider != CloudProvider.Gemini) return
+        scope.launch {
+            val key = withContext(io) { cloudKeys.read(CloudProvider.Gemini) } ?: return@launch
+            val response = runCatching { http.send(GeminiSpeech.modelsRequest(key)) }.getOrNull() ?: return@launch
+            val models = GeminiSpeech.models(response)
+            if (models.isNotEmpty()) geminiModelsState.value = models
+        }
     }
 
     /** What the Keystore held when last looked at, so drawing Settings never opens it on the main thread. */
@@ -322,7 +339,7 @@ class EngineSettings(
         const val BEAM_SETTLE_MILLIS = 1_000L
 
         fun cloudModelName(model: String): String =
-            if (model == CloudSpeech.FAST_MODEL) tr("מהיר (Gemini Flash Lite)", "Fast (Gemini Flash Lite)") else tr("מדויק יותר, קצת יותר איטי (Gemini Flash)", "More accurate, a bit slower (Gemini Flash)")
+            if (model == GeminiSpeech.MODEL) "Gemini Transcribe" else if (model == CloudSpeech.FAST_MODEL) tr("מהיר (Gemini Flash Lite)", "Fast (Gemini Flash Lite)") else tr("מדויק יותר, קצת יותר איטי (Gemini Flash)", "More accurate, a bit slower (Gemini Flash)")
 
         fun beamDescription(beam: Int): String {
             val top = AppSettings.homeServerBeamRange.last
