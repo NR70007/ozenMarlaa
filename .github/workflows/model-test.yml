@@ -1,0 +1,34 @@
+name: Gemini model test
+
+# Runs when model-test/config.json changes on this branch: sends the same
+# Mongolian clip to each Gemini model and commits the transcripts here.
+on:
+  push:
+    branches: [model-test]
+    paths: ['model-test/config.json', 'model-test/run.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Send the clip to each model
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 model-test/run.py
+      - name: Keep the results on this branch
+        run: |
+          if [ -d model-test/results ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add model-test/results
+            git commit -m "Model test results" || exit 0
+            git push
+          fi

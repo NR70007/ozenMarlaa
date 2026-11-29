@@ -1,0 +1,7 @@
+{
+ "audio_url": "",
+ "start_seconds": 600,
+ "seconds": 300,
+ "piece_seconds": 15,
+ "max_models": 10
+}
