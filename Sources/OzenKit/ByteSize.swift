@@ -36,7 +36,7 @@ public enum ByteSize {
         case .french: ("ko", "Mo", "Go")
         case .russian, .ukrainian: ("КБ", "МБ", "ГБ")
         case .arabic: ("كيلوبايت", "ميغابايت", "غيغابايت")
-        case .hebrew, .english, .german, .spanish, .portuguese, .hindi, .amharic, .chineseSimplified: ("KB", "MB", "GB")
+        case .hebrew, .english, .german, .spanish, .portuguese, .hindi, .amharic, .chineseSimplified, .mongolian: ("KB", "MB", "GB")
         }
     }
 }

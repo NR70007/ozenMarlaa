@@ -11,7 +11,7 @@ import Testing
 struct DocNumbersTests {
     private static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     private static let words = [1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
-                                9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 15: "fifteen", 20: "twenty"]
+                                9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 15: "fifteen", 20: "twenty"]
 
     private func doc(_ path: String) throws -> String {
         let text = try String(contentsOf: Self.root.appendingPathComponent(path), encoding: .utf8)
@@ -151,6 +151,7 @@ struct DocNumbersTests {
         let english: [UILanguage: String] = [
             .hebrew: "Hebrew", .english: "English", .arabic: "Arabic", .russian: "Russian", .amharic: "Amharic", .french: "French",
             .spanish: "Spanish", .ukrainian: "Ukrainian", .german: "German", .portuguese: "Portuguese", .chineseSimplified: "Chinese", .hindi: "Hindi",
+            .mongolian: "Mongolian",
         ]
         let raw = try String(contentsOf: Self.root.appendingPathComponent("docs/cloud-services.md"), encoding: .utf8)
         let section = try #require(raw.components(separatedBy: "\n## Languages\n").last?.components(separatedBy: "\n## ").first)

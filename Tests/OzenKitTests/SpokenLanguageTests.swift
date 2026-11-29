@@ -13,6 +13,7 @@ struct SpokenLanguageTests {
         let codes: [UILanguage: String] = [
             .hebrew: "he", .english: "en", .arabic: "ar", .russian: "ru", .amharic: "am", .french: "fr",
             .spanish: "es", .ukrainian: "uk", .german: "de", .portuguese: "pt", .chineseSimplified: "zh", .hindi: "hi",
+            .mongolian: "mn",
         ]
         #expect(Set(codes.keys) == Set(UILanguage.allCases))
         for (language, code) in codes {

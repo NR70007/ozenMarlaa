@@ -31,7 +31,7 @@ KOTLIN_ARGS = re.compile(r"\s*,\s*(?:args\s*=\s*)?listOf\(")
 TRANSLATIONS_PATH = Path("Sources/OzenKit/Resources/Translations.json")
 TRANSLATED_LANGUAGES = [
     "arabic", "russian", "amharic", "french", "spanish",
-    "ukrainian", "german", "portuguese", "chineseSimplified", "hindi",
+    "ukrainian", "german", "portuguese", "chineseSimplified", "hindi", "mongolian",
 ]
 
 
@@ -314,7 +314,7 @@ SCRIPTS = {
     "Chinese": re.compile("[\u4E00-\u9FFF]"),
     "Hebrew": re.compile("[\u0590-\u05FF]"),
 }
-OWN_SCRIPT = {"amharic": "Ethiopic", "arabic": "Arabic", "chineseSimplified": "Chinese", "hindi": "Devanagari", "russian": "Cyrillic", "ukrainian": "Cyrillic"}
+OWN_SCRIPT = {"amharic": "Ethiopic", "arabic": "Arabic", "chineseSimplified": "Chinese", "hindi": "Devanagari", "russian": "Cyrillic", "ukrainian": "Cyrillic", "mongolian": "Cyrillic"}
 
 
 def check_translation_table(keys):
@@ -382,7 +382,7 @@ def check_translation_table(keys):
 
 SYSTEM_STRING_FILES = ["App/Ozen/OzenIntents.swift", "App/Shared/StartCaptionsIntent.swift", "App/OzenWidget/OzenWidgetBundle.swift"]
 SYSTEM_CATALOG = Path("App/Shared/Localizable.xcstrings")
-SYSTEM_LANGUAGES = ["en", "ar", "ru", "am", "fr", "es", "uk", "de", "pt-PT", "zh-Hans", "hi"]
+SYSTEM_LANGUAGES = ["en", "ar", "ru", "am", "fr", "es", "uk", "de", "pt-PT", "zh-Hans", "hi", "mn"]
 SYSTEM_STRING = re.compile(r'(?:LocalizedStringResource = |IntentDescription\(|@Parameter\(title: |Summary\(|shortTitle: |\.displayName\(|\.description\(|Label\()"([^"]*[\u0590-\u05FF][^"]*)"')
 
 
@@ -590,7 +590,7 @@ def check_system_wording():
 
 CATALOG_CODES = {
     "arabic": "ar", "russian": "ru", "amharic": "am", "french": "fr", "spanish": "es",
-    "ukrainian": "uk", "german": "de", "portuguese": "pt-PT", "chineseSimplified": "zh-Hans", "hindi": "hi",
+    "ukrainian": "uk", "german": "de", "portuguese": "pt-PT", "chineseSimplified": "zh-Hans", "hindi": "hi", "mongolian": "mn",
 }
 
 
@@ -621,21 +621,21 @@ def check_system_names_in_help(keys):
 
 # What iOS 26 calls Siri's wake phrase, the Shortcuts app and the Settings
 # screens the app sends people to, in each language,
-# from Apple's iPhone User Guide in that language (iOS has no Amharic, so an
-# Amharic reader sees the English names).
+# from Apple's iPhone User Guide in that language (iOS has no Amharic or Mongolian, so an
+# Amharic or Mongolian reader sees the English names).
 APPLE_NAMES = {
     "Hey Siri": {
-        "hebrew": "היי Siri", "amharic": "Hey Siri", "arabic": "يا Siri", "chineseSimplified": "嘿 Siri",
+        "hebrew": "היי Siri", "amharic": "Hey Siri", "mongolian": "Hey Siri", "arabic": "يا Siri", "chineseSimplified": "嘿 Siri",
         "french": "Dis Siri", "german": "Hey Siri", "hindi": "Hey Siri", "portuguese": "Ei Siri",
         "russian": "Привет, Siri", "spanish": "Oye Siri", "ukrainian": "Hey Siri",
     },
     "Shortcuts app": {
-        "hebrew": "קיצורים", "amharic": "Shortcuts", "arabic": "الاختصارات", "chineseSimplified": "快捷指令",
+        "hebrew": "קיצורים", "amharic": "Shortcuts", "mongolian": "Shortcuts", "arabic": "الاختصارات", "chineseSimplified": "快捷指令",
         "french": "Raccourcis", "german": "Kurzbefehle", "hindi": "शॉर्टकट", "portuguese": "Atalhos",
         "russian": "Быстрые команды", "spanish": "Atajos", "ukrainian": "Швидкі команди",
     },
     "(Settings → General → %1 Storage)": {
-        "hebrew": "הגדרות ← כללי ← אחסון ב-%1", "amharic": "Settings → General → %1 Storage",
+        "hebrew": "הגדרות ← כללי ← אחסון ב-%1", "amharic": "Settings → General → %1 Storage", "mongolian": "Settings → General → %1 Storage",
         "arabic": "الإعدادات ← عام ← تخزين %1", "chineseSimplified": "设置 → 通用 → %1 储存空间",
         "french": "Réglages → Général → Stockage de l’%1", "german": "Einstellungen → Allgemein → %1\u2011Speicher",
         "hindi": "सेटिंग → सामान्य → %1 स्टोरेज", "portuguese": "Definições → Geral → Armazenamento no %1",
@@ -643,51 +643,51 @@ APPLE_NAMES = {
         "ukrainian": "Параметри → Загальні → Сховище %1",
     },
     "in both Sleep and Do Not Disturb, tap": {
-        "hebrew": "נא לא להפריע", "amharic": "Do Not Disturb", "arabic": "عدم الإزعاج", "chineseSimplified": "勿扰模式",
+        "hebrew": "נא לא להפריע", "amharic": "Do Not Disturb", "mongolian": "Do Not Disturb", "arabic": "عدم الإزعاج", "chineseSimplified": "勿扰模式",
         "french": "Ne pas déranger", "german": "Nicht stören", "hindi": "डू नॉट डिस्टर्ब", "portuguese": "Não incomodar",
         "russian": "Не беспокоить", "spanish": "No molestar", "ukrainian": "Не турбувати",
     },
     "in both Sleep and": {
-        "hebrew": "שינה", "amharic": "Sleep", "arabic": "النوم", "chineseSimplified": "睡眠",
+        "hebrew": "שינה", "amharic": "Sleep", "mongolian": "Sleep", "arabic": "النوم", "chineseSimplified": "睡眠",
         "french": "Repos", "german": "Schlafen", "hindi": "स्लीप", "portuguese": "Dormir",
         "russian": "Сон", "spanish": "Descanso", "ukrainian": "Сон",
     },
     "Settings > Focus,": {
-        "hebrew": "ריכוז", "amharic": "Focus", "arabic": "التركيز", "chineseSimplified": "专注模式",
+        "hebrew": "ריכוז", "amharic": "Focus", "mongolian": "Focus", "arabic": "التركيز", "chineseSimplified": "专注模式",
         "french": "Concentration", "german": "Fokus", "hindi": "फ़ोकस", "portuguese": "Concentração",
         "russian": "Фокусирование", "spanish": "Modos de concentración", "ukrainian": "Зосередження",
     },
     "tap Apps and add Ozen": {
-        "hebrew": "יישומים", "amharic": "Apps", "arabic": "التطبيقات", "chineseSimplified": "App",
+        "hebrew": "יישומים", "amharic": "Apps", "mongolian": "Apps", "arabic": "التطبيقات", "chineseSimplified": "App",
         "french": "Apps", "german": "Apps", "hindi": "ऐप्स", "portuguese": "Aplicações",
         "russian": "Приложения", "spanish": "Apps", "ukrainian": "Програми",
     },
     "Settings > Sounds & Haptics > Haptics": {
-        "hebrew": "צלילים ורטט אינטראקטיבי", "amharic": "Sounds & Haptics", "arabic": "الأصوات والحس اللمسي",
+        "hebrew": "צלילים ורטט אינטראקטיבי", "amharic": "Sounds & Haptics", "mongolian": "Sounds & Haptics", "arabic": "الأصوات والحس اللمسي",
         "chineseSimplified": "声效与触感反馈", "french": "Sons et vibrations", "german": "Töne & Haptik",
         "hindi": "ध्वनि और हैप्टिक", "portuguese": "Sons e háptica", "russian": "Звуки и вибрация",
         "spanish": "Sonidos y vibraciones", "ukrainian": "Звуки і вібровідгуки",
     },
     "> Haptics, choose": {
-        "hebrew": "רטט אינטראקטיבי", "amharic": "> Haptics", "arabic": "الحس اللمسي", "chineseSimplified": "触感反馈",
+        "hebrew": "רטט אינטראקטיבי", "amharic": "> Haptics", "mongolian": "> Haptics", "arabic": "الحس اللمسي", "chineseSimplified": "触感反馈",
         "french": "Vibrations", "german": "> „Haptik“", "hindi": "> “हैप्टिक”", "portuguese": "Háptica",
         "russian": "Тактильные сигналы", "spanish": "Vibraciones", "ukrainian": "Вібровідгуки",
     },
     "choose Play in Silent Mode": {
-        "hebrew": "להשמיע במצב שקט", "amharic": "Play in Silent Mode", "arabic": "تشغيل في النمط الصامت",
+        "hebrew": "להשמיע במצב שקט", "amharic": "Play in Silent Mode", "mongolian": "Play in Silent Mode", "arabic": "تشغيل في النمط الصامت",
         "chineseSimplified": "静音模式下提供", "french": "Vibrer en mode Silence", "german": "Im Stummmodus wiedergeben",
         "hindi": "मौन मोड में चलाएँ", "portuguese": "Reproduzir no modo sem som",
         "russian": "Воспроизводить в бесшумном режиме", "spanish": "Vibrar en el modo Silencio",
         "ukrainian": "Відтворювати в режимі тиші",
     },
     "Live Activities are turned off": {
-        "hebrew": "פעילויות בזמן אמת", "amharic": "Live Activities", "arabic": "الأنشطة المباشرة",
+        "hebrew": "פעילויות בזמן אמת", "amharic": "Live Activities", "mongolian": "Live Activities", "arabic": "الأنشطة المباشرة",
         "chineseSimplified": "实时活动", "french": "activités en direct", "german": "Live‑Aktivitäten",
         "hindi": "लाइव ऐक्टिविटी", "portuguese": "atividades em tempo real", "russian": "Эфир активности",
         "spanish": "Actividades en directo", "ukrainian": "Дії наживо",
     },
     "Low Power Mode": {
-        "hebrew": "מצב סוללה חלשה", "amharic": "Low Power Mode", "arabic": "نمط الطاقة المنخفضة", "chineseSimplified": "低电量模式",
+        "hebrew": "מצב סוללה חלשה", "amharic": "Low Power Mode", "mongolian": "Low Power Mode", "arabic": "نمط الطاقة المنخفضة", "chineseSimplified": "低电量模式",
         "french": "Mode économie d’énergie", "german": "Stromsparmodus", "hindi": "निम्न पावर मोड",
         "portuguese": "Modo de baixo consumo", "russian": "Режим энергосбережения", "spanish": "Modo de bajo consumo",
         "ukrainian": "Режим економії заряду",
@@ -698,13 +698,13 @@ APPLE_NAMES = {
 # (settings_label, storage_settings and battery_saver in its strings).
 ANDROID_NAMES = {
     "Battery Saver": {
-        "hebrew": "חיסכון בסוללה", "amharic": "ባትሪ ቆጣቢ", "arabic": "توفير شحن البطارية", "chineseSimplified": "省电模式",
+        "hebrew": "חיסכון בסוללה", "amharic": "ባትሪ ቆጣቢ", "mongolian": "Батарей хэмнэгч", "arabic": "توفير شحن البطارية", "chineseSimplified": "省电模式",
         "french": "Économiseur batterie", "german": "Energiesparmodus", "hindi": "बैटरी सेवर",
         "portuguese": "Poupança de bateria", "russian": "Режим энергосбережения", "spanish": "Ahorro de batería",
         "ukrainian": "Режим енергозбереження",
     },
     "(Settings → Storage)": {
-        "hebrew": "הגדרות ← אחסון", "amharic": "ቅንብሮች → ማከማቻ", "arabic": "الإعدادات ← التخزين",
+        "hebrew": "הגדרות ← אחסון", "amharic": "ቅንብሮች → ማከማቻ", "mongolian": "Тохиргоо → Хадгалах сан", "arabic": "الإعدادات ← التخزين",
         "chineseSimplified": "设置 → 存储空间", "french": "Paramètres → Stockage", "german": "Einstellungen → Speicher",
         "hindi": "सेटिंग → स्टोरेज", "portuguese": "Definições → Armazenamento", "russian": "Настройки → Хранилище",
         "spanish": "Ajustes → Almacenamiento", "ukrainian": "Налаштування → Сховище",

@@ -46,6 +46,12 @@
             "value": "Ozen वाक्य को ज़ोर से बोलता है।"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ozen өгүүлбэрийг чангаар хэлнэ."
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -115,6 +121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कैप्शन शुरू करें"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хадмал эхлүүлэх"
           }
         },
         "pt-PT": {
@@ -188,6 +200,12 @@
             "value": "मुझे लिखकर बताएँ"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надад бичээрэй"
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -257,6 +275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कैप्शन"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хадмал"
           }
         },
         "pt-PT": {
@@ -330,6 +354,12 @@
             "value": "${text} कहें"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${text} гэж хэлэх"
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -399,6 +429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कुछ कहें"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ямар нэг юм хэлэх"
           }
         },
         "pt-PT": {
@@ -472,6 +508,12 @@
             "value": "कुछ ज़ोर से कहें"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чангаар хэлэх"
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -541,6 +583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "क्या कहना है"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Юу хэлэх"
           }
         },
         "pt-PT": {
@@ -614,6 +662,12 @@
             "value": "कैप्शन रोकता है और बातचीत को इतिहास में सहेजता है।"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хадмалыг зогсоож, яриаг Түүхэнд хадгална."
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -683,6 +737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कैप्शन रोकें"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хадмал зогсоох"
           }
         },
         "pt-PT": {
@@ -756,6 +816,12 @@
             "value": "Ozen को बड़े अक्षरों में पूरी स्क्रीन पर खोलता है, ताकि कोई आपको लिखकर बता सके।"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хэн нэгэн танд бичиж болохоор Ozen-ийг том үсгээр бүтэн дэлгэцээр нээнэ."
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -825,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ozen खोलता है और बातचीत के कैप्शन दिखाना शुरू करता है।"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ozen-ийг нээж, ярианы хадмалыг харуулж эхэлнэ."
           }
         },
         "pt-PT": {

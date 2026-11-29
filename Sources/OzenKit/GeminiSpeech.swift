@@ -7,6 +7,7 @@ public enum GeminiSpeech {
     public static let languageTags: [String: String] = [
         "he": "he-IL", "en": "en-US", "ar": "ar-EG", "ru": "ru-RU", "am": "am-ET", "fr": "fr-FR",
         "es": "es-ES", "uk": "uk-UA", "de": "de-DE", "pt": "pt-PT", "zh": "cmn-Hans-CN", "hi": "hi-IN",
+        "mn": "mn-MN",
     ]
     static let maximumTerms = 100
 

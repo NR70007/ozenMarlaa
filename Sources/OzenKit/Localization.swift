@@ -13,12 +13,13 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
     case portuguese
     case chineseSimplified
     case hindi
+    case mongolian
 
     public var isRightToLeft: Bool { self == .hebrew || self == .arabic }
 
     /// Which voice should read `text` aloud, from its letters. A script
     /// only one app language uses decides by itself; Cyrillic picks
-    /// Ukrainian when it has letters Russian lacks; Latin letters keep the
+    /// Ukrainian (or Mongolian) when it has letters Russian lacks; Latin letters keep the
     /// app's language when that is written in Latin letters (a French
     /// phrase gets the French voice), and are English otherwise. Text with
     /// no letters at all (a time, a number) follows the app's language.
@@ -54,6 +55,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         if has(chinese) { return .chineseSimplified }
         if has(cyrillic) {
             if fallback == .ukrainian || text.contains(where: { "іїєґІЇЄҐ".contains($0) }) { return .ukrainian }
+            if fallback == .mongolian || text.contains(where: { "өүӨҮ".contains($0) }) { return .mongolian }
             return .russian
         }
         // Letters only: × and ÷ sit among the accented Latin letters, and
@@ -101,6 +103,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case .portuguese: return "pt-PT"
         case .chineseSimplified: return "zh-CN"
         case .hindi: return "hi-IN"
+        case .mongolian: return "mn-MN"
         }
     }
 
@@ -121,6 +124,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case .portuguese: return "pt"
         case .chineseSimplified: return "zh"
         case .hindi: return "hi"
+        case .mongolian: return "mn"
         }
     }
 
@@ -145,6 +149,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case .portuguese: return "Português"
         case .chineseSimplified: return "简体中文"
         case .hindi: return "हिन्दी"
+        case .mongolian: return "Монгол"
         }
     }
 
@@ -182,6 +187,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case "pt": return .portuguese
         case "zh": return .chineseSimplified
         case "hi": return .hindi
+        case "mn": return .mongolian
         default: return nil
         }
     }
@@ -201,6 +207,7 @@ public enum AppLanguage: String, Codable, Sendable, CaseIterable {
     case portuguese
     case chineseSimplified
     case hindi
+    case mongolian
 
     /// `.system` walks the phone's preferred languages in order and uses
     /// the first one a supported language matches; Hebrew is the fallback
@@ -224,6 +231,7 @@ public enum AppLanguage: String, Codable, Sendable, CaseIterable {
         case .portuguese: return .portuguese
         case .chineseSimplified: return .chineseSimplified
         case .hindi: return .hindi
+        case .mongolian: return .mongolian
         }
     }
 }

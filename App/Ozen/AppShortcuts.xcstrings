@@ -45,6 +45,12 @@
             "value": "${applicationName} में मुझे लिखकर बताओ"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} дээр надад бичээрэй"
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -113,6 +119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName} से बोलो"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}-ээр хэл"
           }
         },
         "pt-PT": {
@@ -185,6 +197,12 @@
             "value": "${applicationName} में कैप्शन शुरू करो"
           }
         },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} дээр хадмал эхлүүл"
+          }
+        },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
@@ -253,6 +271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName} में कैप्शन बंद करो"
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} дээр хадмал зогсоо"
           }
         },
         "pt-PT": {

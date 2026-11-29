@@ -433,6 +433,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .portuguese: return category == .one ? "interlocutor" : "interlocutores"
         case .hindi: return "वक्ता"
         case .amharic: return category == .one ? "ተናጋሪ" : "ተናጋሪዎች"
+        case .mongolian: return "яригч"
         case .chineseSimplified: return "位发言人"
         case .hebrew, .english: return category == .one ? "speaker" : "speakers"
         }
@@ -455,6 +456,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .portuguese: return "sem palavras"
         case .hindi: return "कोई शब्द नहीं"
         case .amharic: return "ምንም ቃላት የሉም"
+        case .mongolian: return "үг алга"
         case .chineseSimplified: return "没有字"
         case .hebrew, .english: return "no words"
         }
@@ -487,6 +489,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .portuguese: return category == .one ? "palavra" : "palavras"
         case .hindi: return "शब्द"
         case .amharic: return category == .one ? "ቃል" : "ቃላት"
+        case .mongolian: return "үг"
         case .chineseSimplified: return "字"
         case .hebrew, .english: return category == .one ? "word" : "words"
         }
@@ -530,6 +533,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .portuguese: return category == .one ? "linha" : "linhas"
         case .hindi: return category == .one ? "पंक्ति" : "पंक्तियाँ"
         case .amharic: return category == .one ? "መስመር" : "መስመሮች"
+        case .mongolian: return "мөр"
         case .chineseSimplified: return "行"
         case .hebrew, .english: return category == .one ? "line" : "lines"
         }
@@ -594,6 +598,10 @@ public struct ConversationStats: Sendable, Equatable {
             return countedPhrase(count, word: "አዲስ \(noun)", omitNumeral: omit)
         case (.amharic, "starred"):
             return countedPhrase(count, word: "ኮከብ የተሰጠው \(noun)", omitNumeral: omit)
+        case (.mongolian, "new"):
+            return countedPhrase(count, word: "шинэ \(noun)", omitNumeral: omit)
+        case (.mongolian, "starred"):
+            return countedPhrase(count, word: "одтой \(noun)", omitNumeral: omit)
         case (.chineseSimplified, "new"):
             return countedPhrase(count, word: "新\(noun)", omitNumeral: omit)
         case (.chineseSimplified, "starred"):

@@ -30,7 +30,7 @@ func pluralCategory(for n: Int, in language: UILanguage) -> PluralCategory {
         return .other
     case .french, .hindi, .amharic:
         return (n == 0 || n == 1) ? .one : .other
-    case .spanish, .german, .portuguese:
+    case .spanish, .german, .portuguese, .mongolian:
         return n == 1 ? .one : .other
     case .chineseSimplified:
         return .other
@@ -87,6 +87,8 @@ enum TimeUnitWord {
             return "मिनट"
         case .amharic:
             return "ደቂቃ"
+        case .mongolian:
+            return "минут"
         case .chineseSimplified:
             return "分钟"
         case .hebrew, .english:
@@ -127,6 +129,8 @@ enum TimeUnitWord {
             return "सेकंड"
         case .amharic:
             return "ሰከንድ"
+        case .mongolian:
+            return "секунд"
         case .chineseSimplified:
             return "秒"
         case .hebrew, .english:
@@ -167,6 +171,8 @@ enum TimeUnitWord {
             return category == .one ? "घंटा" : "घंटे"
         case .amharic:
             return "ሰዓት"
+        case .mongolian:
+            return "цаг"
         case .chineseSimplified:
             return "小时"
         case .hebrew, .english:
@@ -186,6 +192,7 @@ enum TimeUnitWord {
         case .portuguese: return "menos de um minuto"
         case .hindi: return "एक मिनट से कम"
         case .amharic: return "ከአንድ ደቂቃ በታች"
+        case .mongolian: return "нэг минутаас бага"
         case .chineseSimplified: return "不到一分钟"
         case .hebrew, .english: return "less than a minute"
         }

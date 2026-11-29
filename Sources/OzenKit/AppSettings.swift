@@ -497,6 +497,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
         .portuguese: ["Espere, não percebi", "Pode repetir?", "Mais devagar, por favor", "Fale mais perto do telemóvel, por favor", "Estou a ler as legendas, dê-me um momento", "Sim", "Não", "Agradeço", "Vamos falar um de cada vez"],
         .chineseSimplified: ["等一下，我没听懂", "可以再说一遍吗？", "请说慢一点", "请靠近手机说话", "我在看字幕，请稍等", "是的", "不是", "谢谢", "我们一个一个说吧"],
         .hindi: ["रुकिए, समझ नहीं आया", "क्या आप दोबारा कह सकते हैं?", "कृपया धीरे बोलिए", "कृपया फ़ोन के पास आकर बोलिए", "कैप्शन पढ़ने के लिए एक पल दीजिए", "हाँ", "नहीं", "धन्यवाद", "चलिए, एक-एक करके बोलें"],
+        .mongolian: ["Хүлээгээрэй, би ойлгосонгүй", "Дахиад хэлж өгөх үү?", "Арай удаан ярина уу", "Утсанд ойрхон ярина уу", "Би хадмал уншиж байна, түр хүлээнэ үү", "Тийм", "Үгүй", "Баярлалаа", "Нэг нэгээрээ ярилцъя"],
     ]
 
     private static let legacyQuickPhrases: [[String]] = [

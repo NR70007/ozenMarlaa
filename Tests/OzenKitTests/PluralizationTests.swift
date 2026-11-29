@@ -169,6 +169,7 @@ struct PluralizationTests {
             .arabic: "قبل 5 دقائق",
             .ukrainian: "5 хвилин тому",
             .amharic: "ከ5 ደቂቃ በፊት",
+            .mongolian: "5 минутын өмнө",
         ]
         for (language, text) in expected {
             Localization.$override.withValue(language) {
@@ -299,6 +300,7 @@ struct PluralizationTests {
             .hindi: ("एक मिनट से कम", "1 मिनट"),
             .amharic: ("ከአንድ ደቂቃ በታች", "1 ደቂቃ"),
             .chineseSimplified: ("不到一分钟", "1 分钟"),
+            .mongolian: ("нэг минутаас бага", "1 минут"),
         ]
         for (language, text) in expected {
             Localization.$override.withValue(language) {
