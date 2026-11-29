@@ -169,6 +169,7 @@ class PluralizationTest {
             UILanguage.Arabic to "قبل 5 دقائق",
             UILanguage.Ukrainian to "5 хвилин тому",
             UILanguage.Amharic to "ከ5 ደቂቃ በፊት",
+            UILanguage.Mongolian to "5 минутын өмнө",
         )
         expectAll(expected.map { (language, text) -> Triple(language, 5, text) }, HebrewTime::minutesAgo)
     }
@@ -264,6 +265,7 @@ class PluralizationTest {
             UILanguage.Hindi to ("एक मिनट से कम" to "1 मिनट"),
             UILanguage.Amharic to ("ከአንድ ደቂቃ በታች" to "1 ደቂቃ"),
             UILanguage.ChineseSimplified to ("不到一分钟" to "1 分钟"),
+            UILanguage.Mongolian to ("нэг минутаас бага" to "1 минут"),
         )
         for ((language, text) in expected) {
             Localization.withLanguage(language) {

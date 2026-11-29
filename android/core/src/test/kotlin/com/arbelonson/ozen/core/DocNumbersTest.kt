@@ -13,7 +13,7 @@ class DocNumbersTest {
     private val root = File(System.getProperty("ozen.fixtures")).parentFile.parentFile
     private val words = mapOf(
         1 to "one", 2 to "two", 3 to "three", 4 to "four", 5 to "five", 6 to "six", 7 to "seven", 8 to "eight",
-        9 to "nine", 10 to "ten", 11 to "eleven", 12 to "twelve", 15 to "fifteen", 20 to "twenty",
+        9 to "nine", 10 to "ten", 11 to "eleven", 12 to "twelve", 13 to "thirteen", 15 to "fifteen", 20 to "twenty",
     )
 
     private fun doc(path: String): String =
@@ -72,6 +72,7 @@ class DocNumbersTest {
             UILanguage.Hebrew to "Hebrew", UILanguage.English to "English", UILanguage.Arabic to "Arabic", UILanguage.Russian to "Russian",
             UILanguage.Amharic to "Amharic", UILanguage.French to "French", UILanguage.Spanish to "Spanish", UILanguage.Ukrainian to "Ukrainian",
             UILanguage.German to "German", UILanguage.Portuguese to "Portuguese", UILanguage.ChineseSimplified to "Chinese", UILanguage.Hindi to "Hindi",
+            UILanguage.Mongolian to "Mongolian",
         )
         val raw = File(root, "docs/cloud-services.md").readText(Charsets.UTF_8)
         val section = raw.substringAfter("\n## Languages\n").substringBefore("\n## ")

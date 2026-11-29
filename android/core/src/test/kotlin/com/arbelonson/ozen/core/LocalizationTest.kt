@@ -280,6 +280,7 @@ class LocalizationTest {
                 UILanguage.Russian to "Русский", UILanguage.Amharic to "አማርኛ", UILanguage.French to "Français",
                 UILanguage.Spanish to "Español", UILanguage.Ukrainian to "Українська", UILanguage.German to "Deutsch",
                 UILanguage.Portuguese to "Português", UILanguage.ChineseSimplified to "简体中文", UILanguage.Hindi to "हिन्दी",
+                UILanguage.Mongolian to "Монгол",
             ),
             names,
         )

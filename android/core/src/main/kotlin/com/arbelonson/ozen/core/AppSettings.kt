@@ -711,6 +711,7 @@ class AppSettings(
         UILanguage.Portuguese to listOf("Espere, não percebi", "Pode repetir?", "Mais devagar, por favor", "Fale mais perto do telemóvel, por favor", "Estou a ler as legendas, dê-me um momento", "Sim", "Não", "Agradeço", "Vamos falar um de cada vez"),
         UILanguage.ChineseSimplified to listOf("等一下，我没听懂", "可以再说一遍吗？", "请说慢一点", "请靠近手机说话", "我在看字幕，请稍等", "是的", "不是", "谢谢", "我们一个一个说吧"),
         UILanguage.Hindi to listOf("रुकिए, समझ नहीं आया", "क्या आप दोबारा कह सकते हैं?", "कृपया धीरे बोलिए", "कृपया फ़ोन के पास आकर बोलिए", "कैप्शन पढ़ने के लिए एक पल दीजिए", "हाँ", "नहीं", "धन्यवाद", "चलिए, एक-एक करके बोलें"),
+        UILanguage.Mongolian to listOf("Хүлээгээрэй, би ойлгосонгүй", "Дахиад хэлж өгөх үү?", "Арай удаан ярина уу", "Утсанд ойрхон ярина уу", "Би хадмал уншиж байна, түр хүлээнэ үү", "Тийм", "Үгүй", "Баярлалаа", "Нэг нэгээрээ ярилцъя"),
         )
 
         // The lists before the wording above, which spoke in the feminine: a phone still

@@ -19,7 +19,8 @@ enum class UILanguage(
     German("german", "de", "Deutsch", "de-DE"),
     Portuguese("portuguese", "pt", "Português", "pt-PT"),
     ChineseSimplified("chineseSimplified", "zh", "简体中文", "zh-CN"),
-    Hindi("hindi", "hi", "हिन्दी", "hi-IN");
+    Hindi("hindi", "hi", "हिन्दी", "hi-IN"),
+    Mongolian("mongolian", "mn", "Монгол", "mn-MN");
 
     val isRightToLeft: Boolean get() = this == Hebrew || this == Arabic
 
@@ -48,7 +49,7 @@ enum class UILanguage(
         /**
          * Which voice should read [text] aloud, from its letters. A script
          * only one app language uses decides by itself; Cyrillic picks
-         * Ukrainian when it has letters Russian lacks; Latin letters keep the
+         * Ukrainian (or Mongolian) when it has letters Russian lacks; Latin letters keep the
          * app's language when that is written in Latin letters (a French
          * phrase gets the French voice), and are English otherwise. Text with
          * no letters at all (a time, a number) follows the app's language.
@@ -80,6 +81,7 @@ enum class UILanguage(
             if (has(chinese)) return ChineseSimplified
             if (has(cyrillic)) {
                 if (otherwise == Ukrainian || text.any { it in "іїєґІЇЄҐ" }) return Ukrainian
+                if (otherwise == Mongolian || text.any { it in "өүӨҮ" }) return Mongolian
                 return Russian
             }
             // Letters only: × and ÷ sit among the accented Latin letters, and
@@ -116,6 +118,7 @@ enum class UILanguage(
             "pt" -> Portuguese
             "zh" -> ChineseSimplified
             "hi" -> Hindi
+            "mn" -> Mongolian
             else -> null
         }
     }
@@ -134,7 +137,8 @@ enum class AppLanguage(val rawValue: String, private val fixed: UILanguage?) {
     German("german", UILanguage.German),
     Portuguese("portuguese", UILanguage.Portuguese),
     ChineseSimplified("chineseSimplified", UILanguage.ChineseSimplified),
-    Hindi("hindi", UILanguage.Hindi);
+    Hindi("hindi", UILanguage.Hindi),
+    Mongolian("mongolian", UILanguage.Mongolian);
 
     /**
      * [System] walks the phone's preferred languages in order and uses the

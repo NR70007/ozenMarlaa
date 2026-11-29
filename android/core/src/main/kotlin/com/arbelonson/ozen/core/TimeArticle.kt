@@ -7,7 +7,7 @@ object TimeArticle {
             UILanguage.Spanish -> text.replace("las $time", "la $time")
             UILanguage.Portuguese -> text.replace("às $time", "à $time").replace("das $time", "da $time")
             UILanguage.Hebrew, UILanguage.English, UILanguage.Arabic, UILanguage.Russian, UILanguage.Amharic, UILanguage.French,
-            UILanguage.Ukrainian, UILanguage.German, UILanguage.ChineseSimplified, UILanguage.Hindi,
+            UILanguage.Ukrainian, UILanguage.German, UILanguage.ChineseSimplified, UILanguage.Hindi, UILanguage.Mongolian,
             -> text
         }
     }

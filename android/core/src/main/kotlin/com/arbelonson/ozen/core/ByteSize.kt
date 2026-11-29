@@ -35,6 +35,6 @@ object ByteSize {
         UILanguage.French -> Triple("ko", "Mo", "Go")
         UILanguage.Russian, UILanguage.Ukrainian -> Triple("КБ", "МБ", "ГБ")
         UILanguage.Arabic -> Triple("كيلوبايت", "ميغابايت", "غيغابايت")
-        UILanguage.Hebrew, UILanguage.English, UILanguage.German, UILanguage.Spanish, UILanguage.Portuguese, UILanguage.Hindi, UILanguage.Amharic, UILanguage.ChineseSimplified -> Triple("KB", "MB", "GB")
+        UILanguage.Hebrew, UILanguage.English, UILanguage.German, UILanguage.Spanish, UILanguage.Portuguese, UILanguage.Hindi, UILanguage.Amharic, UILanguage.ChineseSimplified, UILanguage.Mongolian -> Triple("KB", "MB", "GB")
     }
 }
