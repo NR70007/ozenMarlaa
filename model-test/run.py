@@ -167,7 +167,12 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", clip, "-f", "segment", "-segment_time", str(config["piece_seconds"]), "-c", "copy", os.path.join(WORK, "piece_%03d.wav")], check=True)
     files = sorted(glob.glob(os.path.join(WORK, "piece_*.wav")))
     pieces = [{"start": start + i * config["piece_seconds"], "end": start + (i + 1) * config["piece_seconds"]} for i in range(len(files))]
-    names = models(key)[: config.get("max_models", 10)]
+    listed = models(key)
+    if config.get("models"):
+        known = dict(listed)
+        names = [(code, known.get(code, code)) for code in config["models"]]
+    else:
+        names = listed[: config.get("max_models", 10)]
     print("Models:", ", ".join(code for code, _ in names))
     results = {}
     for code, _ in names:
