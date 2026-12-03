@@ -642,7 +642,16 @@ private fun OzenApp(
                         )
                         // This build has no spoken replies (no voice reads Mongolian):
                         // a reply is typed and shown in big letters.
-                        Front.Say -> BigTextScreen(sayDraft, { sayDraft = it }, look, current.display.fontSize, canSpeak = false, onSpeak = {}, onClose = { saying = false })
+                        Front.Say -> {
+                            val suggestions by app.captions.replySuggestions.collectAsStateWithLifecycle()
+                            LaunchedEffect(Unit) { app.captions.suggestReplies() }
+                            BigTextScreen(
+                                sayDraft, { sayDraft = it }, look, current.display.fontSize, canSpeak = false, onSpeak = {}, onClose = { saying = false },
+                                suggestions = suggestions.replies,
+                                suggesting = suggestions.asking,
+                                onRefreshSuggestions = app.captions::suggestReplies,
+                            )
+                        }
                         Front.History -> HistoryScreen(
                             app.captions.savedConversations,
                             saving = current.saveHistory,
@@ -656,8 +665,10 @@ private fun OzenApp(
                         )
                         Front.Captions -> {
                             LaunchedEffect(Unit) { if (app.captions.takeFirstAppearance()) onLaunch() }
+                            val topic by app.captions.conversationTopic.collectAsStateWithLifecycle()
                             CaptionScreen(
                                 screenState,
+                                topic = topic?.text,
                                 current.display,
                                 look,
                                 onStatusTap,
@@ -927,6 +938,7 @@ private fun PairingDialogs(pairing: PairingRequests) {
 @Composable
 private fun CaptionScreen(
     screen: State<CaptionScreenState>,
+    topic: String?,
     display: DisplayPreferences,
     look: CaptionTheme,
     onStatusTap: () -> Unit,
@@ -1205,6 +1217,7 @@ private fun CaptionScreen(
         verticalArrangement = Arrangement.spacedBy(OzenSpacing.Page),
     ) {
         AnimatedVisibility(visible = !hidden) { MarlaaHeader(look) }
+        topic?.let { TopicLine(it, look) }
         BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = OzenSpacing.Unit)) {
             // A few banners at once, at large text on a small phone, took
             // all the room and left no line of the captions: past about

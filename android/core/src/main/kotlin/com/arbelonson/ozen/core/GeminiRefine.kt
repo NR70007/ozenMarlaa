@@ -24,18 +24,29 @@ object GeminiRefine {
 
     data class Result(val text: String, val keyIdea: String?)
 
-    fun prompt(languageCode: String, before: List<String>, line: String): String {
+    fun prompt(languageCode: String, before: List<String>, line: String, topic: GeminiConversation.Topic? = null, names: List<String> = emptyList()): String {
         val language = CloudSpeech.languageName(languageCode)
-        val context = if (before.isEmpty()) "" else "Earlier lines, for context only:\n" + before.joinToString("\n") + "\n\n"
+        val about = topic?.let { "The conversation is about: ${it.text}. Words it turns on: ${it.keywords.joinToString(", ")}.\n" } ?: ""
+        val known = VocabularyHints.normalized(names).take(50).takeIf { it.isNotEmpty() }?.let { "Names and words that may come up: ${it.joinToString(", ")}.\n" } ?: ""
+        val context = about + known + (if (before.isEmpty()) "" else "Earlier lines, for context only:\n" + before.joinToString("\n") + "\n") + (if (about.isEmpty() && known.isEmpty() && before.isEmpty()) "" else "\n")
         return "These are live speech-recognition captions of a conversation in $language, shown to a deaf reader. " +
-            "Rewrite the NEW line in $language with punctuation, fixing words the recognizer obviously misheard. " +
+            "Rewrite the NEW line in $language with punctuation, fixing words the recognizer obviously misheard, " +
+            "using what the conversation is about to tell which word was meant. " +
             "Do not translate, summarise, shorten or add anything, and keep every number, name and time. " +
             "Then give the line's key idea in one short $language sentence, only if the line is long or hard to follow; otherwise leave it empty. " +
             "Reply only with JSON: {\"text\": \"...\", \"key\": \"...\"}.\n\n" +
             context + "NEW line:\n" + line
     }
 
-    fun request(model: String, apiKey: String, languageCode: String, before: List<String>, line: String): CloudHTTPRequest {
+    fun request(
+        model: String,
+        apiKey: String,
+        languageCode: String,
+        before: List<String>,
+        line: String,
+        topic: GeminiConversation.Topic? = null,
+        names: List<String> = emptyList(),
+    ): CloudHTTPRequest {
         val body = buildJsonObject {
             put(
                 "contents",
@@ -43,7 +54,7 @@ object GeminiRefine {
                     add(
                         buildJsonObject {
                             put("role", "user")
-                            put("parts", buildJsonArray { add(buildJsonObject { put("text", prompt(languageCode, before, line)) }) })
+                            put("parts", buildJsonArray { add(buildJsonObject { put("text", prompt(languageCode, before, line, topic, names)) }) })
                         },
                     )
                 },

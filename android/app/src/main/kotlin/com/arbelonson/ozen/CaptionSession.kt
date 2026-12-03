@@ -1260,7 +1260,7 @@ class CaptionSession(
             }
             if (appIsActive && ScreenReader.isOn(context)) announce(tr("המודל מוכן, הכתוביות ממשיכות איתו", "The model is ready, captions continue with it"))
         }
-        refiner.consider(pipeline.segments, transcribing.languageCode)
+        refiner.consider(pipeline.segments, transcribing.languageCode, transcribing.vocabulary)
         CaptionState.show(
             phase = pipeline.phase,
             engine = pipeline.activeEngineKind,
@@ -1448,6 +1448,14 @@ class CaptionSession(
     private val refiner by lazy {
         CaptionRefiner(context, cloudKeys, scope, apply = { id, heard, result -> pipeline.refine(id, heard, result.text, result.keyIdea) })
     }
+
+    /** What the conversation is about now, from Gemini, for the line over the captions. */
+    val conversationTopic get() = refiner.topic
+
+    /** Replies Gemini suggests for the Say screen (see `CaptionRefiner.suggestReplies`). */
+    val replySuggestions get() = refiner.suggestions
+
+    fun suggestReplies() = refiner.suggestReplies()
 
     private val builtInRefusal = BuiltInRefusal()
     private val onlineRefusal = BuiltInRefusal()

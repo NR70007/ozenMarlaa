@@ -1,5 +1,10 @@
 package com.arbelonson.ozen
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.HourglassTop
+import androidx.compose.ui.graphics.Color
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -76,6 +81,9 @@ internal fun BigTextScreen(
     canSpeak: Boolean,
     onSpeak: () -> Unit,
     onClose: () -> Unit,
+    suggestions: List<String> = emptyList(),
+    suggesting: Boolean = false,
+    onRefreshSuggestions: (() -> Unit)? = null,
 ) {
     BackHandler(onBack = onClose)
     var flipped by rememberSaveable { mutableStateOf(false) }
@@ -168,6 +176,43 @@ internal fun BigTextScreen(
             add(BigAction(Icons.Rounded.Close, tr("סגירה", "Close"), null, onClose))
         }
         if (canSpeak) Column(Modifier.padding(horizontal = 16.dp)) { MediaVolumeNotice() }
+        // Replies Gemini suggests from the last lines: a tap puts one in the
+        // field, where it can be changed before it is shown.
+        if (onRefreshSuggestions != null && !flipped) {
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val chip = if (look.isLight) Color(0xFFEEF2FF) else Color(0xFF1E2A55)
+                val ink = if (look.isLight) Color(0xFF1A2E8F) else Color(0xFFD5DDFF)
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(chip)
+                        .clickable(enabled = !suggesting, role = Role.Button) { onRefreshSuggestions() }
+                        .semantics { contentDescription = tr("רענון", "Refresh") },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(if (suggesting) Icons.Rounded.HourglassTop else Icons.Rounded.AutoAwesome, contentDescription = null, tint = ink)
+                }
+                for (reply in suggestions) {
+                    Text(
+                        reply,
+                        color = ink,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 2,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(chip)
+                            .clickable(role = Role.Button) { onText(reply) }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    )
+                }
+            }
+        }
         HorizontalDivider(color = look.chrome.copy(alpha = 0.2f))
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
