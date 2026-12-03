@@ -91,6 +91,10 @@ class BuiltInSpeechEngine(
         val tag = languageTag ?: languageCode
         val writing = AtomicReference<OutputStream?>(null)
         val audioEnded = AtomicBoolean(false)
+        // Set as Ozen stops the recognizer itself (captions stopped, cleared,
+        // or restarted): what it reports after that, an "error" for being
+        // cancelled among it, is no refusal and is not acted on.
+        val stopping = AtomicBoolean(false)
         var reading: ParcelFileDescriptor? = null
         var line = UUID.randomUUID()
         var session = 0
@@ -110,8 +114,12 @@ class BuiltInSpeechEngine(
         // Ozen's audio as it should: it isn't asked again until the app
         // starts afresh, and the wait for Wi-Fi comes back as before.
         fun refused(why: String) {
+            if (stopping.get() || isClosedForSend) return
             val reason = if (online) "$why (online, way $mode)" else why
-            refusal.reason = reason
+            // Google's online service is asked again at the next start: one
+            // bad moment (no network, a busy service) mustn't turn it away
+            // until the app is closed.
+            if (!online) refusal.reason = reason
             close(BuiltInRecognitionStopped(reason))
         }
 
@@ -145,6 +153,7 @@ class BuiltInSpeechEngine(
         // The online service refused this way of listening: the next way,
         // on a fresh recognizer.
         fun nextWay(why: String) {
+            if (stopping.get() || isClosedForSend) return
             if (sessionEnded == session) return
             sessionEnded = session
             if (!online || mode >= 2) {
@@ -167,6 +176,7 @@ class BuiltInSpeechEngine(
         // gives up at once, again and again, ends the stream, and the
         // pipeline's retry takes it from there.
         fun ended(why: String) {
+            if (stopping.get() || isClosedForSend) return
             if (sessionEnded == session) return
             sessionEnded = session
             if (audioEnded.get()) {
@@ -195,6 +205,7 @@ class BuiltInSpeechEngine(
         // Audio that ended meanwhile ends the captions instead: nothing
         // would ever close a new session's audio.
         fun reconnect(error: Int) {
+            if (stopping.get() || isClosedForSend) return
             if (sessionEnded == session) return
             sessionEnded = session
             if (audioEnded.get()) {
@@ -236,7 +247,8 @@ class BuiltInSpeechEngine(
             override fun onEndOfSegmentedSession() = ended("ended its session")
 
             override fun onError(error: Int) {
-                when (BuiltInRecognition.sessionError(error)) {
+                if (stopping.get()) return
+                when (BuiltInRecognition.sessionError(error, online)) {
                     BuiltInRecognition.SessionError.HeardNothing -> ended("heard nothing (error $error)")
                     BuiltInRecognition.SessionError.Race -> reconnect(error)
                     BuiltInRecognition.SessionError.Refusal -> nextWay("the built-in recognition stopped with error $error")
@@ -279,6 +291,7 @@ class BuiltInSpeechEngine(
             }
         }
         awaitClose {
+            stopping.set(true)
             writer.cancel()
             context.mainExecutor.execute {
                 recognizer.cancel()

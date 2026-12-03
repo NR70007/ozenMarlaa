@@ -31,9 +31,16 @@ object BuiltInRecognition {
 
     enum class SessionError { HeardNothing, Race, Refusal }
 
-    fun sessionError(error: Int): SessionError = when (error) {
+    /**
+     * Online, Google's service also answers a cancel with "client" error,
+     * and a moment without network with a network error: a fresh
+     * recognizer is asked, as after a race, not a refusal.
+     */
+    fun sessionError(error: Int, online: Boolean = false): SessionError = when (error) {
         SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> SessionError.HeardNothing
         SpeechRecognizer.ERROR_SERVER_DISCONNECTED, SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> SessionError.Race
+        SpeechRecognizer.ERROR_CLIENT, SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT, SpeechRecognizer.ERROR_SERVER
+        -> if (online) SessionError.Race else SessionError.Refusal
         else -> SessionError.Refusal
     }
 

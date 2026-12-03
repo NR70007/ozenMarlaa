@@ -50,5 +50,9 @@ class BuiltInRecognitionTest {
         assertEquals(BuiltInRecognition.SessionError.Refusal, BuiltInRecognition.sessionError(SpeechRecognizer.ERROR_AUDIO))
         assertEquals(BuiltInRecognition.SessionError.Refusal, BuiltInRecognition.sessionError(SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE))
         assertEquals(BuiltInRecognition.SessionError.Refusal, BuiltInRecognition.sessionError(SpeechRecognizer.ERROR_CLIENT))
+        // Google's online service answers a cancel, or a moment without network, this way: asked again, not refused.
+        assertEquals(BuiltInRecognition.SessionError.Race, BuiltInRecognition.sessionError(SpeechRecognizer.ERROR_CLIENT, online = true))
+        assertEquals(BuiltInRecognition.SessionError.Race, BuiltInRecognition.sessionError(SpeechRecognizer.ERROR_NETWORK, online = true))
+        assertEquals(BuiltInRecognition.SessionError.Refusal, BuiltInRecognition.sessionError(SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE, online = true))
     }
 }
