@@ -190,7 +190,7 @@ public enum CloudSpeech {
     /// so there only a known sound note goes, alone or with one more word,
     /// or a note that names the language spoken.
     private nonisolated(unsafe) static let bracketedNote = /\[[\p{L}\p{M} _-]*\]|<[\p{L}\p{M} _-]*>/
-    private nonisolated(unsafe) static let soundNoteInParentheses = /\((?:(?:[a-z]+[ _-])?(?:music|inaudible|unintelligible|indistinct|laughter|laughs|laughing|applause|clapping|noise|silence|crosstalk|cough(?:s|ing)?|sighs?|static|beep|chatter|foreign language|no speech)(?:[ _-][a-z]+)?|(?:speaking in|speaking|in) (?:(?:an? )?foreign language|Hebrew|English|Arabic|Russian|French|Spanish|Amharic|German|Italian|Portuguese|Ukrainian|Chinese|Hindi|Mongolian))\)/.ignoresCase()
+    private nonisolated(unsafe) static let soundNoteInParentheses = /\((?:(?:[a-z]+[ _-])?(?:music|inaudible|unintelligible|indistinct|laughter|laughs|laughing|applause|clapping|noise|silence|crosstalk|cough(?:s|ing)?|sighs?|static|beep|chatter|foreign language|no speech)(?:[ _-][a-z]+)?|(?:speaking in|speaking|in) (?:(?:an? )?foreign language|Hebrew|English|Arabic|Russian|French|Spanish|Amharic|German|Italian|Portuguese|Ukrainian|Chinese|Hindi|Mongolian|Korean))\)/.ignoresCase()
 
     private static func withoutAnnotations(_ text: String) -> String {
         text.replacing(bracketedNote, with: "")
@@ -210,7 +210,7 @@ public enum CloudSpeech {
     private static let languageNames = [
         "he": "Hebrew", "en": "English", "ar": "Arabic", "ru": "Russian", "fr": "French",
         "es": "Spanish", "am": "Amharic", "de": "German", "it": "Italian", "pt": "Portuguese",
-        "uk": "Ukrainian", "zh": "Chinese", "hi": "Hindi", "mn": "Mongolian (in Mongolian Cyrillic letters)",
+        "uk": "Ukrainian", "zh": "Chinese", "hi": "Hindi", "mn": "Mongolian (in Mongolian Cyrillic letters)", "ko": "Korean",
     ]
 }
 

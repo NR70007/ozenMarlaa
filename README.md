@@ -15,7 +15,7 @@
 <p align="center">
   <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
   <img alt="Over 5,000 tests" src="https://img.shields.io/badge/tests-5%2C000%2B-brightgreen">
-  <img alt="13 interface languages" src="https://img.shields.io/badge/languages-13-informational">
+  <img alt="14 interface languages" src="https://img.shields.io/badge/languages-14-informational">
   <img alt="No tracking, no account" src="https://img.shields.io/badge/tracking-none-success">
   <img alt="Works with VoiceOver" src="https://img.shields.io/badge/VoiceOver-ready-8A2BE2?logo=apple">
   <img alt="Works offline once the model is on the phone" src="https://img.shields.io/badge/works-offline-success">
@@ -88,7 +88,7 @@ unsigned `Ozen.ipa` for people who would rather install it themselves; see
 </table>
 
 <sub>Shown in English, the sample conversation too, so it reads here. Ozen is
-built around Hebrew speech and can caption any of its thirteen interface
+built around Hebrew speech and can caption any of its fourteen interface
 languages instead, chosen on first launch or in Settings.</sub>
 
 ## Why this exists
@@ -121,7 +121,7 @@ things, for Hebrew conversation, on the phone by default.
   <tr>
     <td width="33%" valign="top"><img src="docs/assets/icons/recover.svg" width="44" alt=""><br><b>Recovers by itself</b><br>A dropped recognizer, a failed audio session or a stalled download is retried, and the status line says so.</td>
     <td width="33%" valign="top"><img src="docs/assets/icons/computer.svg" width="44" alt=""><br><b>Home computer, optional</b><br>A PC with an NVIDIA card can write the captions instead, paired with a QR code.</td>
-    <td width="33%" valign="top"><img src="docs/assets/icons/globe.svg" width="44" alt=""><br><b>Thirteen languages</b><br>Buttons and settings follow the phone's language or the one picked in Settings. The captions are of the language people around you speak, Hebrew unless you pick another.</td>
+    <td width="33%" valign="top"><img src="docs/assets/icons/globe.svg" width="44" alt=""><br><b>Fourteen languages</b><br>Buttons and settings follow the phone's language or the one picked in Settings. The captions are of the language people around you speak, Hebrew unless you pick another.</td>
   </tr>
 </table>
 
@@ -570,7 +570,7 @@ Open a section for the details.
 </details>
 
 <details>
-<summary><img src="docs/assets/icons/help.svg" width="24" align="absmiddle" alt=""> <b>Setup and help</b>: the first launch, thirteen languages, diagnostics</summary>
+<summary><img src="docs/assets/icons/help.svg" width="24" align="absmiddle" alt=""> <b>Setup and help</b>: the first launch, fourteen languages, diagnostics</summary>
 
 - **First-launch walkthrough** in large type that explains the engines and
   the one-time model download before it happens, asks for the
@@ -579,16 +579,16 @@ Open a section for the details.
   waiting for someone to find it in Settings. A phone set up before that
   page existed gets the same question as a card on the empty caption
   screen, until a word is added or it's turned down.
-- **Thirteen interface languages** (Hebrew, English, Arabic, Russian,
+- **Fourteen interface languages** (Hebrew, English, Arabic, Russian,
   Amharic, French, Spanish, Ukrainian, German, Portuguese, Simplified
-  Chinese, Hindi, Mongolian), following the phone's language or a choice in Settings.
+  Chinese, Hindi, Mongolian, Korean), following the phone's language or a choice in Settings.
   Every piece of text is written as `tr(hebrew, english)`, with every other
   language drawn from a translation table keyed by the English text
   (`scripts/check-translations.py` checks both); Hebrew and Arabic read
   right to left, and each caption line reads the way its own words do.
 - **The spoken language**, chosen in the first-launch walkthrough and in
-  Settings apart from the interface language, from the same thirteen. Hebrew
-  keeps Ozen's Hebrew-trained model; the other twelve use the general
+  Settings apart from the interface language, from the same fourteen. Hebrew
+  keeps Ozen's Hebrew-trained model; the other thirteen use the general
   Whisper Turbo model from its public page on Hugging Face (on Android,
   whisper.cpp's version, downloaded the first time captions start), and a
   home computer loads the general model while such a phone is connected.

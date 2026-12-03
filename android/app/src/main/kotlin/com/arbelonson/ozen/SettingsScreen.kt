@@ -384,17 +384,12 @@ fun SettingsScreen(
                         quietHours = current.quietHours,
                         onQuietHours = { hours -> settings.change { it.quietHours = hours } },
                     )
-                    SpeechSection(current.speechRate, onRate = { rate -> settings.change { it.speechRate = rate } }, canSay, onSpeak, voiceNotice)
                     SpokenLanguageSection(current.spokenLanguage, engineSettings::chooseSpokenLanguage)
                     LanguageSection(current.appLanguage, onAppLanguage)
-                    EngineSection(engineSettings, current, onCellularDownloads, modelsOnPhone = phoneModels != null)
-                    if (phoneModels != null) PhoneModelSection(current, phoneModels)
-                    AnimatedVisibility(current.engine == TranscriptionEngineKind.Cloud) {
-                        Column(verticalArrangement = Arrangement.spacedBy(OzenSpacing.Unit)) { CloudSection(engineSettings, current, cloudKeyDraft) }
-                    }
-                    AnimatedVisibility(current.engine == TranscriptionEngineKind.HomeServer) {
-                        Column(verticalArrangement = Arrangement.spacedBy(OzenSpacing.Unit)) { HomeComputerSection(engineSettings, current, addressDraft, codeDraft, backup, scrollToBackup, onScrolledToBackup, onGuide = { showingGuide = true }) }
-                    }
+                    // This build has one engine, Google's recognition (see `QuickSetup`):
+                    // no choice of engine, phone model or home computer; the Gemini key
+                    // is only for the sentence corrections.
+                    CloudSection(engineSettings, current, cloudKeyDraft)
                     WordsSection(current.vocabulary.size, onOpen = { showingWords = true })
                     SavedSpeakersSection(current.speakerProfiles, speakers, onAdd = { showingEnrollment = true })
                     BehaviourSection(
@@ -405,12 +400,12 @@ fun SettingsScreen(
                     )
                     MaintenanceSection(
                         onDiagnostics = { showingDiagnostics = true },
-                        onWalkthrough = onShowWalkthrough,
+                        onWalkthrough = null,
                         saving = current.saveHistory,
                         saveFailing = historySaveFailing,
                         onClear = onClearCaptions,
                     )
-                    AboutSection(onSupport = { showingSupport = true })
+                    AboutSection(onSupport = null)
                 }
             }
         }
@@ -521,9 +516,6 @@ private fun DisplaySection(settings: SettingsHolder, display: DisplayPreferences
                 { on -> settings.change { it.display = it.display.copy(markUncertainLines = on) } },
                 icon = Icons.Rounded.HelpOutline,
             )
-        }
-        item {
-            SettingSwitchRow(tr("TalkBack מקריא שורות חדשות", "TalkBack reads new lines aloud"), display.announceNewLines, { on -> settings.change { it.display = it.display.copy(announceNewLines = on) } }, icon = Icons.AutoMirrored.Rounded.VolumeUp)
         }
         item {
             SettingSwitchRow(tr("הדגשת מספרים (שעות, כמויות ומספרי טלפון)", "Bold numbers (times, amounts, phone numbers)"), display.emphasizeNumbers, { on -> settings.change { it.display = it.display.copy(emphasizeNumbers = on) } }, icon = Icons.Rounded.Pin)
@@ -673,17 +665,17 @@ private fun CloudSection(engineSettings: EngineSettings, current: AppSettings, k
     // Google Gemini is the one cloud service this build offers: it is the
     // one that writes Mongolian well. The others stay in the code.
     LaunchedEffect(service) { if (service != CloudProvider.Gemini) engineSettings.chooseCloudService(CloudProvider.Gemini) }
-    val geminiModels by engineSettings.geminiModels.collectAsStateWithLifecycle()
-    LaunchedEffect(service, hasKey) { if (hasKey) engineSettings.loadGeminiModels() }
-    SectionHeader(tr("תמלול בענן", "Cloud transcription"))
-    GroupLabel(tr("שירות", "Service"))
-    SettingsGroup(modifier = Modifier.selectableGroup()) {
-        for (provider in listOf(CloudProvider.Gemini)) {
-            item { ChoiceRow(provider.displayName, null, selected = provider == service) { engineSettings.chooseCloudService(provider) } }
+    SectionHeader("Google Gemini")
+    val context = LocalContext.current
+    val refining by RefineSetting.enabled(context).collectAsStateWithLifecycle()
+    SettingsGroup {
+        item {
+            SettingSwitchRow(
+                tr("לתקן כל משפט ולהציג את הרעיון המרכזי שלו (Gemini)", "Correct each sentence and show its key idea (Gemini)"),
+                refining,
+                { RefineSetting.set(context, it) },
+            )
         }
-    }
-    if (!service.covers(current.languageCode)) {
-        Warning(tr("השירות הזה לא מתמלל את השפה שמדברים בה. בחרו שירות אחר.", "This service can’t caption the language being spoken. Choose another service."))
     }
     SettingsGroup {
         item {
@@ -762,18 +754,6 @@ private fun CloudSection(engineSettings: EngineSettings, current: AppSettings, k
             dismissButton = { TextButton(onClick = { confirmingDelete = false }) { Text(tr("ביטול", "Cancel")) } },
         )
     }
-    if (service == CloudProvider.Gemini) {
-        GroupLabel(tr("מודל", "Model"))
-        SettingsGroup(modifier = Modifier.selectableGroup()) {
-            item { ChoiceRow(EngineSettings.cloudModelName(GeminiSpeech.MODEL), null, selected = current.chosenCloudModel == GeminiSpeech.MODEL) { engineSettings.chooseCloudModel(GeminiSpeech.MODEL) } }
-            val listed = geminiModels.ifEmpty {
-                current.chosenCloudModel.takeIf { it != GeminiSpeech.MODEL }?.let { listOf(GeminiSpeech.Model(it, it)) }.orEmpty()
-            }
-            for (model in listed) {
-                item { ChoiceRow(model.name, model.id, selected = model.id == current.chosenCloudModel) { engineSettings.chooseCloudModel(model.id) } }
-            }
-        }
-    }
     if (service == CloudProvider.OpenRouter) {
         GroupLabel(tr("מודל", "Model"))
         SettingsGroup(modifier = Modifier.selectableGroup()) {
@@ -782,7 +762,6 @@ private fun CloudSection(engineSettings: EngineSettings, current: AppSettings, k
             }
         }
     }
-    Footnote(cloudServiceFooter(service))
 }
 
 // The iPhone's footer for this section tells her to point the iPhone's
@@ -1311,34 +1290,6 @@ private fun AlertsSection(
                     }
                 }
             }
-            item {
-                SettingRow(
-                    tr("התראות במהלך הלילה", "Alerts through the night"),
-                    icon = Icons.Rounded.NightsStay,
-                    onClick = onNight,
-                    trailing = { TrailingValue(NightAlerts.summary(toCheck)) },
-                )
-            }
-            item {
-                SettingSwitchRow(
-                    tr("שעות שקט", "Quiet hours"),
-                    quietHours.isEnabled,
-                    { on -> onQuietHours(QuietHours(on, quietHours.startHour, quietHours.endHour)) },
-                    icon = Icons.Rounded.Bedtime,
-                )
-            }
-            if (quietHours.isEnabled) {
-                item { HourStepper(tr("מתחילות", "Starts"), HourStepperText.start(), quietHours.startHour) { onQuietHours(QuietHours(true, it, quietHours.endHour)) } }
-                item { HourStepper(tr("מסתיימות", "Ends"), HourStepperText.end(), quietHours.endHour) { onQuietHours(QuietHours(true, quietHours.startHour, it)) } }
-                item {
-                    Text(
-                        quietHoursNote,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(16.dp),
-                    )
-                }
-            }
         }
     }
     // The iPhone's Alerts footer, less the way to its camera flash.
@@ -1516,7 +1467,7 @@ private fun LanguageSection(chosen: AppLanguage, onChoose: (AppLanguage) -> Unit
                     trailing = { MenuArrow() },
                 )
                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                    for (language in AppLanguage.entries) {
+                    for (language in QuickSetup.appLanguages) {
                         DropdownMenuItem(
                             modifier = Modifier.semantics { selected = language == chosen },
                             text = { Text(languageName(language)) },
@@ -1553,7 +1504,7 @@ private fun SpokenLanguageSection(chosen: UILanguage, onChoose: (UILanguage) -> 
                     trailing = { MenuArrow() },
                 )
                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                    for (language in UILanguage.entries) {
+                    for (language in QuickSetup.spokenLanguages) {
                         DropdownMenuItem(
                             modifier = Modifier.semantics { selected = language == chosen },
                             text = { Text(language.spokenName) },
@@ -1583,14 +1534,14 @@ private fun languageName(language: AppLanguage): String =
 
 /** Last, as on the iPhone: who made Ozen, which version this is, giving to it, its privacy policy, and where its code is. */
 @Composable
-private fun AboutSection(onSupport: () -> Unit) {
+private fun AboutSection(onSupport: (() -> Unit)?) {
     val context = LocalContext.current
     val uris = LocalUriHandler.current
     SectionHeader(tr("אודות", "About"))
     SettingsGroup(dividerInset = 56.dp) {
         item { AboutRow(tr("נוצר על ידי", "Made by"), "Arbel", Icons.Rounded.Person) }
         item { AboutRow(tr("גרסה", "Version"), context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "", Icons.Rounded.Info) }
-        item { SettingRow(tr("תמיכה באוזן (רק אם תרצו)", "Support Ozen (only if you want to)"), icon = Icons.Rounded.Favorite, onClick = onSupport, trailing = { Chevron() }) }
+        onSupport?.let { support -> item { SettingRow(tr("תמיכה באוזן (רק אם תרצו)", "Support Ozen (only if you want to)"), icon = Icons.Rounded.Favorite, onClick = support, trailing = { Chevron() }) } }
         item {
             SettingRow(
                 tr("מדיניות הפרטיות", "Privacy policy"),
@@ -1649,11 +1600,11 @@ internal fun privacyPolicyUrl(language: UILanguage): String =
 private const val WHISPER_ENGINE = "https://github.com/ggml-org/whisper.cpp"
 
 @Composable
-private fun MaintenanceSection(onDiagnostics: () -> Unit, onWalkthrough: () -> Unit, saving: Boolean, saveFailing: () -> Boolean, onClear: ClearAgain.(keepingHistory: Boolean) -> Boolean) {
+private fun MaintenanceSection(onDiagnostics: () -> Unit, onWalkthrough: (() -> Unit)?, saving: Boolean, saveFailing: () -> Boolean, onClear: ClearAgain.(keepingHistory: Boolean) -> Boolean) {
     SectionHeader(tr("תחזוקה", "Maintenance"))
     SettingsGroup(dividerInset = 56.dp) {
         item { SettingRow(tr("אבחון", "Diagnostics"), icon = Icons.Rounded.BugReport, onClick = onDiagnostics, trailing = { Chevron() }) }
-        item { WalkthroughAgainRow(onWalkthrough) }
+        onWalkthrough?.let { item { WalkthroughAgainRow(it) } }
         item { ClearCaptionsRow(saving, saveFailing, onClear) }
     }
 }

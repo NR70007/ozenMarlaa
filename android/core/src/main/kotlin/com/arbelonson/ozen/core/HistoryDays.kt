@@ -117,6 +117,7 @@ object HistoryDays {
         UILanguage.Portuguese to ("EEEE, d 'de' MMMM" to "EEEE, d 'de' MMMM 'de' y"),
         UILanguage.ChineseSimplified to ("M月d日 EEEE" to "y年M月d日 EEEE"),
         UILanguage.Hindi to ("EEEE, d MMMM" to "EEEE, d MMMM y"),
+        UILanguage.Korean to ("M월 d일 EEEE" to "y년 M월 d일 EEEE"),
         UILanguage.Mongolian to ("MMMM'ын' d, EEEE" to "y 'оны' MMMM'ын' d, EEEE"),
     )
 

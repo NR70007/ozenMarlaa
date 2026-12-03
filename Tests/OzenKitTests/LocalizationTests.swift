@@ -210,7 +210,7 @@ struct LocalizationTests {
     @Test("text whose letters are in a script no voice reads gets no voice, while known scripts, digits and emoji are unchanged")
     @MainActor
     func unknownScriptGetsNoVoice() {
-        for text in ["안녕하세요", "こんにちは", "สวัสดี", "Γειά σου", "Բարեւ", "გამარჯობა", "안녕 123", "안녕،", "안녕 ١٢٣"] {
+        for text in ["Բարեւ ձեզ", "こんにちは", "สวัสดี", "Γειά σου", "Բարեւ", "გამარჯობა", "Բարեւ 123", "Բարեւ،", "Բարեւ ١٢٣"] {
             for language in UILanguage.allCases {
                 #expect(UILanguage.forSpeaking(text, otherwise: language) == nil, "\(text) \(language)")
             }
@@ -235,9 +235,9 @@ struct LocalizationTests {
         #expect(UILanguage.forSpeaking("١٢٣", otherwise: .hebrew) == .arabic)
         #expect(UILanguage.forSpeaking("OK 👍", otherwise: .hebrew) == .english)
         #expect(!UILanguage.isUnreadable("OK 👍", otherwise: .hebrew))
-        #expect(UILanguage.forSpeaking("שלום 안녕", otherwise: .english) == .hebrew)
-        #expect(UILanguage.forSpeaking("Hello 안녕", otherwise: .hebrew) == .english)
-        #expect(FakeSynthesizer().canSay("שלום 안녕"))
+        #expect(UILanguage.forSpeaking("שלום Բարեւ", otherwise: .english) == .hebrew)
+        #expect(UILanguage.forSpeaking("Hello Բարեւ", otherwise: .hebrew) == .english)
+        #expect(FakeSynthesizer().canSay("שלום Բարեւ"))
     }
 
     @Test("text in a language the phone has no voice for is held back; Hebrew still follows the Hebrew voice")

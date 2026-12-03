@@ -16,6 +16,7 @@ val AppLanguage.bundleLocalization: String?
         AppLanguage.ChineseSimplified -> "zh-Hans"
         AppLanguage.Hindi -> "hi"
         AppLanguage.Mongolian -> "mn"
+        AppLanguage.Korean -> "ko"
     }
 
 interface SystemLanguageDefaults {

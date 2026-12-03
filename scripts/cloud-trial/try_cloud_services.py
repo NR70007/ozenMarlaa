@@ -45,7 +45,7 @@ MAX_TERMS = 100
 CHUNK_SECONDS = 0.1
 GEMINI_TAGS = {
     "he": "he-IL", "en": "en-US", "ar": "ar-EG", "ru": "ru-RU", "am": "am-ET", "fr": "fr-FR",
-    "es": "es-ES", "uk": "uk-UA", "de": "de-DE", "pt": "pt-PT", "zh": "cmn-Hans-CN", "hi": "hi-IN", "mn": "mn-MN",
+    "es": "es-ES", "uk": "uk-UA", "de": "de-DE", "pt": "pt-PT", "zh": "cmn-Hans-CN", "hi": "hi-IN", "mn": "mn-MN", "ko": "ko-KR",
 }
 
 

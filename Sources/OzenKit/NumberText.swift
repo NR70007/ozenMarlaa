@@ -9,7 +9,7 @@ public enum NumberText {
     static func usesDecimalComma(_ language: UILanguage) -> Bool {
         switch language {
         case .french, .german, .russian, .ukrainian, .spanish, .portuguese: return true
-        case .hebrew, .english, .arabic, .hindi, .amharic, .chineseSimplified, .mongolian: return false
+        case .hebrew, .english, .arabic, .hindi, .amharic, .chineseSimplified, .mongolian, .korean: return false
         }
     }
 }

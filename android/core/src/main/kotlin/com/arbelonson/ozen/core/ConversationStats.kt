@@ -401,6 +401,7 @@ data class ConversationStats(
             UILanguage.Hindi -> "वक्ता"
             UILanguage.Amharic -> if (category == PluralCategory.One) "ተናጋሪ" else "ተናጋሪዎች"
             UILanguage.Mongolian -> "яригч"
+            UILanguage.Korean -> "명"
             UILanguage.ChineseSimplified -> "位发言人"
             UILanguage.Hebrew, UILanguage.English -> if (category == PluralCategory.One) "speaker" else "speakers"
         }
@@ -422,6 +423,7 @@ data class ConversationStats(
             UILanguage.Hindi -> "कोई शब्द नहीं"
             UILanguage.Amharic -> "ምንም ቃላት የሉም"
             UILanguage.Mongolian -> "үг алга"
+            UILanguage.Korean -> "단어 없음"
             UILanguage.ChineseSimplified -> "没有字"
             UILanguage.Hebrew, UILanguage.English -> "no words"
         }
@@ -450,6 +452,7 @@ data class ConversationStats(
             UILanguage.Hindi -> "शब्द"
             UILanguage.Amharic -> if (category == PluralCategory.One) "ቃል" else "ቃላት"
             UILanguage.Mongolian -> "үг"
+            UILanguage.Korean -> "단어"
             UILanguage.ChineseSimplified -> "字"
             UILanguage.Hebrew, UILanguage.English -> if (category == PluralCategory.One) "word" else "words"
         }
@@ -486,6 +489,7 @@ data class ConversationStats(
             UILanguage.Hindi -> if (category == PluralCategory.One) "पंक्ति" else "पंक्तियाँ"
             UILanguage.Amharic -> if (category == PluralCategory.One) "መስመር" else "መስመሮች"
             UILanguage.Mongolian -> "мөр"
+            UILanguage.Korean -> "줄"
             UILanguage.ChineseSimplified -> "行"
             UILanguage.Hebrew, UILanguage.English -> if (category == PluralCategory.One) "line" else "lines"
         }
@@ -519,6 +523,8 @@ data class ConversationStats(
                 UILanguage.Amharic to "starred" -> "ኮከብ የተሰጠው $noun"
                 UILanguage.Mongolian to "new" -> "шинэ $noun"
                 UILanguage.Mongolian to "starred" -> "одтой $noun"
+                UILanguage.Korean to "new" -> return "새 $noun $count"
+                UILanguage.Korean to "starred" -> return "별표한 $noun $count"
                 UILanguage.ChineseSimplified to "new" -> "新$noun"
                 UILanguage.ChineseSimplified to "starred" -> "星标$noun"
                 else -> return null

@@ -213,7 +213,7 @@ class LocalizationTest {
 
     @Test
     fun `text whose letters are in a script no voice reads gets no voice, while known scripts, digits and emoji are unchanged`() {
-        for (text in listOf("안녕하세요", "こんにちは", "สวัสดี", "Γειά σου", "Բարեւ", "გამარჯობა", "안녕 123", "안녕،", "안녕 ١٢٣")) {
+        for (text in listOf("Բարեւ ձեզ", "こんにちは", "สวัสดี", "Γειά σου", "Բարեւ", "გამარჯობა", "Բարեւ 123", "Բարեւ،", "Բարեւ ١٢٣")) {
             for (language in UILanguage.entries) assertNull(UILanguage.forSpeaking(text, language), "$text $language")
             assertTrue(UILanguage.isUnreadable(text, UILanguage.Hebrew), text)
         }
@@ -235,8 +235,8 @@ class LocalizationTest {
         assertEquals(UILanguage.Arabic, UILanguage.forSpeaking("١٢٣", UILanguage.Hebrew))
         assertEquals(UILanguage.English, UILanguage.forSpeaking("OK 👍", UILanguage.Hebrew))
         assertFalse(UILanguage.isUnreadable("OK 👍", UILanguage.Hebrew))
-        assertEquals(UILanguage.Hebrew, UILanguage.forSpeaking("שלום 안녕", UILanguage.English))
-        assertEquals(UILanguage.English, UILanguage.forSpeaking("Hello 안녕", UILanguage.Hebrew))
+        assertEquals(UILanguage.Hebrew, UILanguage.forSpeaking("שלום Բարեւ", UILanguage.English))
+        assertEquals(UILanguage.English, UILanguage.forSpeaking("Hello Բարեւ", UILanguage.Hebrew))
     }
 
     @Test
@@ -280,7 +280,7 @@ class LocalizationTest {
                 UILanguage.Russian to "Русский", UILanguage.Amharic to "አማርኛ", UILanguage.French to "Français",
                 UILanguage.Spanish to "Español", UILanguage.Ukrainian to "Українська", UILanguage.German to "Deutsch",
                 UILanguage.Portuguese to "Português", UILanguage.ChineseSimplified to "简体中文", UILanguage.Hindi to "हिन्दी",
-                UILanguage.Mongolian to "Монгол",
+                UILanguage.Mongolian to "Монгол", UILanguage.Korean to "한국어",
             ),
             names,
         )

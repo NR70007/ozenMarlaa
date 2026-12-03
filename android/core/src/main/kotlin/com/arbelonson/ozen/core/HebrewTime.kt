@@ -53,6 +53,7 @@ object HebrewTime {
             UILanguage.ChineseSimplified -> "${counted}前"
             UILanguage.Hindi -> "$counted पहले"
             UILanguage.Amharic -> "ከ$count $word በፊት"
+            UILanguage.Korean -> "$counted 전"
             UILanguage.Mongolian -> "$count ${if (hour) "цагийн" else "минутын"} өмнө"
             UILanguage.Hebrew, UILanguage.English -> counted
         }

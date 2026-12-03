@@ -11,6 +11,6 @@ object NumberText {
 
     internal fun usesDecimalComma(language: UILanguage): Boolean = when (language) {
         UILanguage.French, UILanguage.German, UILanguage.Russian, UILanguage.Ukrainian, UILanguage.Spanish, UILanguage.Portuguese -> true
-        UILanguage.Hebrew, UILanguage.English, UILanguage.Arabic, UILanguage.Hindi, UILanguage.Amharic, UILanguage.ChineseSimplified, UILanguage.Mongolian -> false
+        UILanguage.Hebrew, UILanguage.English, UILanguage.Arabic, UILanguage.Hindi, UILanguage.Amharic, UILanguage.ChineseSimplified, UILanguage.Mongolian, UILanguage.Korean -> false
     }
 }

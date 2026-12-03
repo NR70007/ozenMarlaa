@@ -23,7 +23,7 @@ object GeminiSpeech {
     val languageTags: Map<String, String> = mapOf(
         "he" to "he-IL", "en" to "en-US", "ar" to "ar-EG", "ru" to "ru-RU", "am" to "am-ET", "fr" to "fr-FR",
         "es" to "es-ES", "uk" to "uk-UA", "de" to "de-DE", "pt" to "pt-PT", "zh" to "cmn-Hans-CN", "hi" to "hi-IN",
-        "mn" to "mn-MN",
+        "mn" to "mn-MN", "ko" to "ko-KR",
     )
     internal const val MAXIMUM_TERMS = 100
 

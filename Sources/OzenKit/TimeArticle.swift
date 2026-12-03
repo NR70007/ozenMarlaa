@@ -9,7 +9,7 @@ public enum TimeArticle {
         case .portuguese:
             return text.replacingOccurrences(of: "às \(time)", with: "à \(time)")
                 .replacingOccurrences(of: "das \(time)", with: "da \(time)")
-        case .hebrew, .english, .arabic, .russian, .amharic, .french, .ukrainian, .german, .chineseSimplified, .hindi, .mongolian:
+        case .hebrew, .english, .arabic, .russian, .amharic, .french, .ukrainian, .german, .chineseSimplified, .hindi, .mongolian, .korean:
             return text
         }
     }

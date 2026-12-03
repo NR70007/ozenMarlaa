@@ -37,7 +37,7 @@ internal fun pluralCategory(n: Int, language: UILanguage): PluralCategory {
             if (n == 0 || n == 1) PluralCategory.One else PluralCategory.Other
         UILanguage.Spanish, UILanguage.German, UILanguage.Portuguese, UILanguage.Mongolian ->
             if (n == 1) PluralCategory.One else PluralCategory.Other
-        UILanguage.ChineseSimplified -> PluralCategory.Other
+        UILanguage.ChineseSimplified, UILanguage.Korean -> PluralCategory.Other
     }
 }
 
@@ -86,6 +86,7 @@ internal object TimeUnitWord {
         UILanguage.Hindi -> "मिनट"
         UILanguage.Amharic -> "ደቂቃ"
         UILanguage.Mongolian -> "минут"
+        UILanguage.Korean -> "분"
         UILanguage.ChineseSimplified -> "分钟"
         UILanguage.Hebrew, UILanguage.English -> if (category == PluralCategory.One) "minute" else "minutes"
     }
@@ -114,6 +115,7 @@ internal object TimeUnitWord {
         UILanguage.Hindi -> "सेकंड"
         UILanguage.Amharic -> "ሰከንድ"
         UILanguage.Mongolian -> "секунд"
+        UILanguage.Korean -> "초"
         UILanguage.ChineseSimplified -> "秒"
         UILanguage.Hebrew, UILanguage.English -> if (category == PluralCategory.One) "second" else "seconds"
     }
@@ -142,6 +144,7 @@ internal object TimeUnitWord {
         UILanguage.Hindi -> if (category == PluralCategory.One) "घंटा" else "घंटे"
         UILanguage.Amharic -> "ሰዓት"
         UILanguage.Mongolian -> "цаг"
+        UILanguage.Korean -> "시간"
         UILanguage.ChineseSimplified -> "小时"
         UILanguage.Hebrew, UILanguage.English -> if (category == PluralCategory.One) "hour" else "hours"
     }
@@ -158,6 +161,7 @@ internal object TimeUnitWord {
         UILanguage.Hindi -> "एक मिनट से कम"
         UILanguage.Amharic -> "ከአንድ ደቂቃ በታች"
         UILanguage.Mongolian -> "нэг минутаас бага"
+        UILanguage.Korean -> "1분 미만"
         UILanguage.ChineseSimplified -> "不到一分钟"
         UILanguage.Hebrew, UILanguage.English -> "less than a minute"
     }

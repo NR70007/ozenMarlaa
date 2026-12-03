@@ -17,6 +17,7 @@ public extension AppLanguage {
         case .chineseSimplified: return "zh-Hans"
         case .hindi: return "hi"
         case .mongolian: return "mn"
+        case .korean: return "ko"
         }
     }
 }

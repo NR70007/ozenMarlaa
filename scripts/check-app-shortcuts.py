@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "App/Ozen/AppShortcuts.xcstrings"
 INTENTS = ROOT / "App/Ozen/OzenIntents.swift"
-LANGUAGES = {"am", "ar", "de", "en", "es", "fr", "he", "hi", "mn", "pt-PT", "ru", "uk", "zh-Hans"}
+LANGUAGES = {"am", "ar", "de", "en", "es", "fr", "he", "hi", "ko", "mn", "pt-PT", "ru", "uk", "zh-Hans"}
 PLACEHOLDER = "${applicationName}"
 BIG_TEXT_KEY = "כתבו לי ב" + PLACEHOLDER
 EXPECTED_ENGLISH = "Write to me in " + PLACEHOLDER

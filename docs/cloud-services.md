@@ -164,29 +164,29 @@ on your own recording and connection.
 
 ## Languages
 
-Ozen captions the language the people around you speak, chosen from thirteen
+Ozen captions the language the people around you speak, chosen from fourteen
 on the first launch or later in Settings, under **Spoken language** (sfat
 ha-dibur). It is Hebrew unless you pick another. Every service is asked for
 that language, and all nine write Hebrew.
 
-Not every service writes all thirteen. If the one you chose lacks the spoken
+Not every service writes all fourteen. If the one you chose lacks the spoken
 language, Settings says so under the service. A Whisper model already on the
 phone then writes the captions until you choose another service; without
 one, the status button says "This service can't caption this language"
 (ha-sherut lo metamlel et ha-safa ha-zo).
 
-How many of the thirteen each service writes:
+How many of the fourteen each service writes:
 
-- Soniox and Speechmatics write eleven, all but Amharic and Mongolian. Chinese goes to
+- Soniox and Speechmatics write eleven, all but Amharic, Mongolian and Korean. Chinese goes to
   Speechmatics as Mandarin.
-- AssemblyAI writes ten, all but Amharic, Ukrainian and Mongolian.
-- Deepgram writes eleven, all but Amharic and Mongolian.
-- OpenAI, Groq and ElevenLabs take all thirteen, Amharic and Mongolian too; their
+- AssemblyAI writes ten, all but Amharic, Ukrainian, Mongolian and Korean.
+- Deepgram writes eleven, all but Amharic, Mongolian and Korean.
+- OpenAI, Groq and ElevenLabs take all fourteen, Amharic, Mongolian and Korean too; their
   accuracy outside Hebrew was not measured here.
-- Google Gemini takes all thirteen, each as a regional tag (European
+- Google Gemini takes all fourteen, each as a regional tag (European
   Portuguese for Portuguese); its accuracy was not measured here in any
   language.
-- OpenRouter takes all thirteen; Gemini's accuracy outside Hebrew was not
+- OpenRouter takes all fourteen; Gemini's accuracy outside Hebrew was not
   measured here.
 
 ## Getting a key

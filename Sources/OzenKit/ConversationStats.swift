@@ -434,6 +434,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .hindi: return "वक्ता"
         case .amharic: return category == .one ? "ተናጋሪ" : "ተናጋሪዎች"
         case .mongolian: return "яригч"
+        case .korean: return "명"
         case .chineseSimplified: return "位发言人"
         case .hebrew, .english: return category == .one ? "speaker" : "speakers"
         }
@@ -457,6 +458,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .hindi: return "कोई शब्द नहीं"
         case .amharic: return "ምንም ቃላት የሉም"
         case .mongolian: return "үг алга"
+        case .korean: return "단어 없음"
         case .chineseSimplified: return "没有字"
         case .hebrew, .english: return "no words"
         }
@@ -490,6 +492,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .hindi: return "शब्द"
         case .amharic: return category == .one ? "ቃል" : "ቃላት"
         case .mongolian: return "үг"
+        case .korean: return "단어"
         case .chineseSimplified: return "字"
         case .hebrew, .english: return category == .one ? "word" : "words"
         }
@@ -534,6 +537,7 @@ public struct ConversationStats: Sendable, Equatable {
         case .hindi: return category == .one ? "पंक्ति" : "पंक्तियाँ"
         case .amharic: return category == .one ? "መስመር" : "መስመሮች"
         case .mongolian: return "мөр"
+        case .korean: return "줄"
         case .chineseSimplified: return "行"
         case .hebrew, .english: return category == .one ? "line" : "lines"
         }
@@ -602,6 +606,10 @@ public struct ConversationStats: Sendable, Equatable {
             return countedPhrase(count, word: "шинэ \(noun)", omitNumeral: omit)
         case (.mongolian, "starred"):
             return countedPhrase(count, word: "одтой \(noun)", omitNumeral: omit)
+        case (.korean, "new"):
+            return "새 \(noun) \(count)"
+        case (.korean, "starred"):
+            return "별표한 \(noun) \(count)"
         case (.chineseSimplified, "new"):
             return countedPhrase(count, word: "新\(noun)", omitNumeral: omit)
         case (.chineseSimplified, "starred"):

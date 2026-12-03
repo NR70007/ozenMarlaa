@@ -39,9 +39,9 @@ struct GeminiSpeechTests {
         #expect(GeminiSpeech.languageTags == [
             "he": "he-IL", "en": "en-US", "ar": "ar-EG", "ru": "ru-RU", "am": "am-ET", "fr": "fr-FR",
             "es": "es-ES", "uk": "uk-UA", "de": "de-DE", "pt": "pt-PT", "zh": "cmn-Hans-CN", "hi": "hi-IN",
-            "mn": "mn-MN",
+            "mn": "mn-MN", "ko": "ko-KR",
         ])
-        for code in ["he", "en", "ar", "ru", "am", "fr", "es", "uk", "de", "pt", "zh", "hi", "mn"] {
+        for code in ["he", "en", "ar", "ru", "am", "fr", "es", "uk", "de", "pt", "zh", "hi", "mn", "ko"] {
             #expect(CloudProvider.gemini.covers(languageCode: code))
         }
         #expect(!CloudProvider.gemini.covers(languageCode: "xx"))

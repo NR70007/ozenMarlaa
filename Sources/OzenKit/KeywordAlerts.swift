@@ -221,6 +221,7 @@ public enum HebrewText {
         ("ru", cyrillic),
         ("uk", cyrillic),
         ("mn", cyrillic),
+        ("ko", [0xAC00...0xD7AF, 0x1100...0x11FF, 0x3130...0x318F]),
         ("am", [0x1200...0x139F, 0x2D80...0x2DDF, 0xAB00...0xAB2F]),
         ("hi", [0x0900...0x097F, 0xA8E0...0xA8FF]),
     ]

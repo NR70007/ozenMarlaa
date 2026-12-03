@@ -28,7 +28,7 @@ class SpokenLanguageTest {
             UILanguage.Hebrew to "he", UILanguage.English to "en", UILanguage.Arabic to "ar", UILanguage.Russian to "ru",
             UILanguage.Amharic to "am", UILanguage.French to "fr", UILanguage.Spanish to "es", UILanguage.Ukrainian to "uk",
             UILanguage.German to "de", UILanguage.Portuguese to "pt", UILanguage.ChineseSimplified to "zh", UILanguage.Hindi to "hi",
-            UILanguage.Mongolian to "mn",
+            UILanguage.Mongolian to "mn", UILanguage.Korean to "ko",
         )
         assertEquals(UILanguage.entries.toSet(), codes.keys)
         for ((language, code) in codes) {

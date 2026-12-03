@@ -20,7 +20,8 @@ enum class UILanguage(
     Portuguese("portuguese", "pt", "Português", "pt-PT"),
     ChineseSimplified("chineseSimplified", "zh", "简体中文", "zh-CN"),
     Hindi("hindi", "hi", "हिन्दी", "hi-IN"),
-    Mongolian("mongolian", "mn", "Монгол", "mn-MN");
+    Mongolian("mongolian", "mn", "Монгол", "mn-MN"),
+    Korean("korean", "ko", "한국어", "ko-KR");
 
     val isRightToLeft: Boolean get() = this == Hebrew || this == Arabic
 
@@ -53,8 +54,8 @@ enum class UILanguage(
          * app's language when that is written in Latin letters (a French
          * phrase gets the French voice), and are English otherwise. Text with
          * no letters at all (a time, a number) follows the app's language.
-         * Letters of a script none of these voices read (Korean, Greek,
-         * Thai) give null: any voice would read them as noise.
+         * Letters of a script none of these voices read (Greek, Thai,
+         * Georgian) give null: any voice would read them as noise.
          */
         fun forSpeaking(text: String, otherwise: UILanguage): UILanguage? {
             val values = text.codePoints().toArray()
@@ -65,9 +66,10 @@ enum class UILanguage(
             val amharic = listOf(0x1200..0x139F, 0x2D80..0x2DDF)
             val hindi = listOf(0x0900..0x097F)
             val chinese = listOf(0x3400..0x4DBF, 0x4E00..0x9FFF, 0x20000..0x323AF)
+            val korean = listOf(0xAC00..0xD7AF, 0x1100..0x11FF, 0x3130..0x318F)
             val cyrillic = listOf(0x0400..0x04FF)
             val otherLatin = listOf(0x1E00..0x1EFF, 0xFF21..0xFF3A, 0xFF41..0xFF5A)
-            val known = hebrew + arabic + amharic + hindi + chinese + cyrillic + otherLatin
+            val known = hebrew + arabic + amharic + hindi + chinese + korean + cyrillic + otherLatin
             val hasUnknownLetter = values.any { value ->
                 value >= 0x250 && Character.isLetter(value) && known.none { value in it }
             }
@@ -79,6 +81,7 @@ enum class UILanguage(
             if (has(amharic)) return Amharic
             if (has(hindi)) return Hindi
             if (has(chinese)) return ChineseSimplified
+            if (has(korean)) return Korean
             if (has(cyrillic)) {
                 if (otherwise == Ukrainian || text.any { it in "іїєґІЇЄҐ" }) return Ukrainian
                 if (otherwise == Mongolian || text.any { it in "өүӨҮ" }) return Mongolian
@@ -119,6 +122,7 @@ enum class UILanguage(
             "zh" -> ChineseSimplified
             "hi" -> Hindi
             "mn" -> Mongolian
+            "ko" -> Korean
             else -> null
         }
     }
@@ -138,7 +142,8 @@ enum class AppLanguage(val rawValue: String, private val fixed: UILanguage?) {
     Portuguese("portuguese", UILanguage.Portuguese),
     ChineseSimplified("chineseSimplified", UILanguage.ChineseSimplified),
     Hindi("hindi", UILanguage.Hindi),
-    Mongolian("mongolian", UILanguage.Mongolian);
+    Mongolian("mongolian", UILanguage.Mongolian),
+    Korean("korean", UILanguage.Korean);
 
     /**
      * [System] walks the phone's preferred languages in order and uses the

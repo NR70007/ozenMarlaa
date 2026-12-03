@@ -45,6 +45,12 @@
             "value": "${applicationName} में मुझे लिखकर बताओ"
           }
         },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 저에게 써 주세요"
+          }
+        },
         "mn": {
           "stringUnit": {
             "state": "translated",
@@ -119,6 +125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName} से बोलो"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}로 말해 줘"
           }
         },
         "mn": {
@@ -197,6 +209,12 @@
             "value": "${applicationName} में कैप्शन शुरू करो"
           }
         },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 자막 시작"
+          }
+        },
         "mn": {
           "stringUnit": {
             "state": "translated",
@@ -271,6 +289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "${applicationName} में कैप्शन बंद करो"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 자막 중지"
           }
         },
         "mn": {

@@ -209,6 +209,7 @@ class MainActivity : ComponentActivity() {
         microphoneAnswer.value = savedInstanceState?.takeIf { it.containsKey(MICROPHONE_REFUSED) }?.let { false }
         notificationsAnswer.value = savedInstanceState?.takeIf { it.containsKey(NOTIFICATIONS_REFUSED) }?.let { false }
         val app = application as OzenApplication
+        if (QuickSetup.needed(app.settings.current.value)) app.settings.change(QuickSetup::apply)
         StartCaptionsRequest.applyAppLanguage(app.settings)
         lifecycleScope.launch { app.settings.takenUp.collect { before -> if (before.appLanguage != app.settings.current.value.appLanguage) showAppLanguage() } }
         StartCaptionsRequest.publishShortcut(this)
@@ -639,28 +640,9 @@ private fun OzenApp(
                             onClose = { choosingMicrophone = false },
                             routedElsewhere = state.routedElsewhere?.takeIf { state.captionsRunning },
                         )
-                        Front.Say -> {
-                            HoldPhoneVoice(app.captions.voice)
-                            SayScreen(
-                                draft = sayDraft,
-                                onDraft = { sayDraft = it },
-                                speaking = state.speaking,
-                                phrases = QuickPhrases.shown(current.quickPhrases, Localization.language),
-                                canSay = app.captions::canSay,
-                                onSpeak = app.captions::speak,
-                                onStop = app.captions::stopSpeaking,
-                                onAddPhrase = app.captions::addQuickPhrase,
-                                onRemovePhrase = app.captions::removeQuickPhrase,
-                                onRestorePhrase = app.captions::restoreQuickPhrase,
-                                onMovePhrase = app.captions::moveQuickPhrase,
-                                onRestorePhrases = app.captions::restoreQuickPhrases,
-                                phrasesAreDefault = QuickPhrases.isDefault(current.quickPhrases, Localization.language),
-                                look = look,
-                                captionSize = current.display.fontSize,
-                                onClose = { saying = false },
-                                voiceNotices = VoiceNotice.forSay(Localization.language, voices),
-                            )
-                        }
+                        // This build has no spoken replies (no voice reads Mongolian):
+                        // a reply is typed and shown in big letters.
+                        Front.Say -> BigTextScreen(sayDraft, { sayDraft = it }, look, current.display.fontSize, canSpeak = false, onSpeak = {}, onClose = { saying = false })
                         Front.History -> HistoryScreen(
                             app.captions.savedConversations,
                             saving = current.saveHistory,
@@ -670,7 +652,7 @@ private fun OzenApp(
                             captionSize = current.display.fontSize,
                             onClose = { showingHistory = false },
                             languageCode = current.languageCode,
-                            onTranscribe = { app.transcriber.open(it) },
+                            onTranscribe = null,
                         )
                         Front.Captions -> {
                             LaunchedEffect(Unit) { if (app.captions.takeFirstAppearance()) onLaunch() }

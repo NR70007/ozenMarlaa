@@ -267,6 +267,7 @@ public enum HebrewTime {
         case .chineseSimplified: return "\(counted)前"
         case .hindi: return "\(counted) पहले"
         case .amharic: return "ከ\(count) \(word) በፊት"
+        case .korean: return "\(counted) 전"
         case .mongolian: return "\(count) \(unit == .minute ? "минутын" : "цагийн") өмнө"
         case .hebrew, .english: return counted
         }

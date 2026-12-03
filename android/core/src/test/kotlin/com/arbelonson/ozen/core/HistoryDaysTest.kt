@@ -113,7 +113,7 @@ class HistoryDaysTest {
                 UILanguage.Russian to "Воскресенье", UILanguage.Amharic to "እሑድ", UILanguage.French to "Dimanche",
                 UILanguage.Spanish to "Domingo", UILanguage.Ukrainian to "Неділя", UILanguage.German to "Sonntag",
                 UILanguage.Portuguese to "Domingo", UILanguage.ChineseSimplified to "星期日", UILanguage.Hindi to "रविवार",
-                UILanguage.Mongolian to "Ням",
+                UILanguage.Mongolian to "Ням", UILanguage.Korean to "일요일",
             ),
             names,
         )

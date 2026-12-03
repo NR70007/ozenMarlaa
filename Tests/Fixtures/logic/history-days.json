@@ -1,9 +1,9 @@
 {
  "about": "Cases for HistoryDays.title(day, today), the day headings over History, read by both OzenKitTests (HistoryDaysSharedCasesTests, Swift) and core HistoryDaysSharedCasesTest (Kotlin). day and today count days since 1970-01-01; note says what the case covers. expected holds every language whose heading the app writes itself: Hebrew and English always, and today and yesterday in every language. A weekday or a date in the other languages comes from each phone's own date names, which differ from one system version to the next, so it is not in the table.",
- "languages": ["hebrew", "english", "arabic", "russian", "amharic", "french", "spanish", "ukrainian", "german", "portuguese", "chineseSimplified", "hindi", "mongolian"],
+ "languages": ["hebrew", "english", "arabic", "russian", "amharic", "french", "spanish", "ukrainian", "german", "portuguese", "chineseSimplified", "hindi", "mongolian", "korean"],
  "cases": [
-  {"day": 20710, "today": 20710, "note": "today, a Monday", "expected": {"hebrew": "היום", "english": "Today", "arabic": "اليوم", "russian": "Сегодня", "amharic": "ዛሬ", "french": "Aujourd’hui", "spanish": "Hoy", "ukrainian": "Сьогодні", "german": "Heute", "portuguese": "Hoje", "chineseSimplified": "今天", "hindi": "आज", "mongolian": "Өнөөдөр"}},
-  {"day": 20709, "today": 20710, "note": "yesterday, from a Monday", "expected": {"hebrew": "אתמול", "english": "Yesterday", "arabic": "أمس", "russian": "Вчера", "amharic": "ትናንት", "french": "Hier", "spanish": "Ayer", "ukrainian": "Учора", "german": "Gestern", "portuguese": "Ontem", "chineseSimplified": "昨天", "hindi": "बीता कल", "mongolian": "Өчигдөр"}},
+  {"day": 20710, "today": 20710, "note": "today, a Monday", "expected": {"hebrew": "היום", "english": "Today", "arabic": "اليوم", "russian": "Сегодня", "amharic": "ዛሬ", "french": "Aujourd’hui", "spanish": "Hoy", "ukrainian": "Сьогодні", "german": "Heute", "portuguese": "Hoje", "chineseSimplified": "今天", "hindi": "आज", "mongolian": "Өнөөдөр", "korean": "오늘"}},
+  {"day": 20709, "today": 20710, "note": "yesterday, from a Monday", "expected": {"hebrew": "אתמול", "english": "Yesterday", "arabic": "أمس", "russian": "Вчера", "amharic": "ትናንት", "french": "Hier", "spanish": "Ayer", "ukrainian": "Учора", "german": "Gestern", "portuguese": "Ontem", "chineseSimplified": "昨天", "hindi": "बीता कल", "mongolian": "Өчигдөр", "korean": "어제"}},
   {"day": 20708, "today": 20710, "note": "2 days back from a Monday", "expected": {"hebrew": "יום שבת", "english": "Saturday"}},
   {"day": 20707, "today": 20710, "note": "3 days back from a Monday", "expected": {"hebrew": "יום שישי", "english": "Friday"}},
   {"day": 20706, "today": 20710, "note": "4 days back from a Monday", "expected": {"hebrew": "יום חמישי", "english": "Thursday"}},
@@ -45,7 +45,7 @@
   {"day": 20813, "today": 20820, "note": "a week back across New Year", "expected": {"hebrew": "יום שבת, 26 בדצמבר 2026", "english": "Saturday, 26 December 2026"}},
   {"day": 10956, "today": 20710, "note": "1999-12-31", "expected": {"hebrew": "יום שישי, 31 בדצמבר 1999", "english": "Friday, 31 December 1999"}},
   {"day": 0, "today": 20710, "note": "1970-01-01", "expected": {"hebrew": "יום חמישי, 1 בינואר 1970", "english": "Thursday, 1 January 1970"}},
-  {"day": -1, "today": 0, "note": "1969-12-31, the day before the epoch", "expected": {"hebrew": "אתמול", "english": "Yesterday", "arabic": "أمس", "russian": "Вчера", "amharic": "ትናንት", "french": "Hier", "spanish": "Ayer", "ukrainian": "Учора", "german": "Gestern", "portuguese": "Ontem", "chineseSimplified": "昨天", "hindi": "बीता कल", "mongolian": "Өчигдөр"}},
+  {"day": -1, "today": 0, "note": "1969-12-31, the day before the epoch", "expected": {"hebrew": "אתמול", "english": "Yesterday", "arabic": "أمس", "russian": "Вчера", "amharic": "ትናንት", "french": "Hier", "spanish": "Ayer", "ukrainian": "Учора", "german": "Gestern", "portuguese": "Ontem", "chineseSimplified": "昨天", "hindi": "बीता कल", "mongolian": "Өчигдөр", "korean": "어제"}},
   {"day": -3, "today": 0, "note": "three days before the epoch", "expected": {"hebrew": "יום שני", "english": "Monday"}},
   {"day": 47541, "today": 47549, "note": "2100-03-01", "expected": {"hebrew": "יום שני, 1 במרץ", "english": "Monday, 1 March"}}
  ]

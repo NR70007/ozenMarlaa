@@ -14,6 +14,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
     case chineseSimplified
     case hindi
     case mongolian
+    case korean
 
     public var isRightToLeft: Bool { self == .hebrew || self == .arabic }
 
@@ -23,7 +24,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
     /// app's language when that is written in Latin letters (a French
     /// phrase gets the French voice), and are English otherwise. Text with
     /// no letters at all (a time, a number) follows the app's language.
-    /// Letters of a script none of these voices read (Korean, Greek, Thai)
+    /// Letters of a script none of these voices read (Greek, Thai, Georgian)
     /// give nil: any voice would read them as noise.
     public static func forSpeaking(_ text: String, otherwise fallback: UILanguage) -> UILanguage? {
         let hebrew = [0x0590...0x05FF, 0xFB1D...0xFB4F] as [ClosedRange<UInt32>]
@@ -33,9 +34,10 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         let amharic = [0x1200...0x139F, 0x2D80...0x2DDF] as [ClosedRange<UInt32>]
         let hindi = [0x0900...0x097F] as [ClosedRange<UInt32>]
         let chinese = [0x3400...0x4DBF, 0x4E00...0x9FFF, 0x20000...0x323AF] as [ClosedRange<UInt32>]
+        let korean = [0xAC00...0xD7AF, 0x1100...0x11FF, 0x3130...0x318F] as [ClosedRange<UInt32>]
         let cyrillic = [0x0400...0x04FF] as [ClosedRange<UInt32>]
         let otherLatin = [0x1E00...0x1EFF, 0xFF21...0xFF3A, 0xFF41...0xFF5A] as [ClosedRange<UInt32>]
-        let known = hebrew + arabic + amharic + hindi + chinese + cyrillic + otherLatin
+        let known = hebrew + arabic + amharic + hindi + chinese + korean + cyrillic + otherLatin
         let letters: Set<Unicode.GeneralCategory> = [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter]
         let scalars = text.unicodeScalars
         let hasUnknownLetter = scalars.contains { scalar in
@@ -53,6 +55,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         if has(amharic) { return .amharic }
         if has(hindi) { return .hindi }
         if has(chinese) { return .chineseSimplified }
+        if has(korean) { return .korean }
         if has(cyrillic) {
             if fallback == .ukrainian || text.contains(where: { "іїєґІЇЄҐ".contains($0) }) { return .ukrainian }
             if fallback == .mongolian || text.contains(where: { "өүӨҮ".contains($0) }) { return .mongolian }
@@ -104,6 +107,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case .chineseSimplified: return "zh-CN"
         case .hindi: return "hi-IN"
         case .mongolian: return "mn-MN"
+        case .korean: return "ko-KR"
         }
     }
 
@@ -125,6 +129,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case .chineseSimplified: return "zh"
         case .hindi: return "hi"
         case .mongolian: return "mn"
+        case .korean: return "ko"
         }
     }
 
@@ -150,6 +155,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case .chineseSimplified: return "简体中文"
         case .hindi: return "हिन्दी"
         case .mongolian: return "Монгол"
+        case .korean: return "한국어"
         }
     }
 
@@ -188,6 +194,7 @@ public enum UILanguage: String, Codable, Sendable, CaseIterable {
         case "zh": return .chineseSimplified
         case "hi": return .hindi
         case "mn": return .mongolian
+        case "ko": return .korean
         default: return nil
         }
     }
@@ -208,6 +215,7 @@ public enum AppLanguage: String, Codable, Sendable, CaseIterable {
     case chineseSimplified
     case hindi
     case mongolian
+    case korean
 
     /// `.system` walks the phone's preferred languages in order and uses
     /// the first one a supported language matches; Hebrew is the fallback
@@ -232,6 +240,7 @@ public enum AppLanguage: String, Codable, Sendable, CaseIterable {
         case .chineseSimplified: return .chineseSimplified
         case .hindi: return .hindi
         case .mongolian: return .mongolian
+        case .korean: return .korean
         }
     }
 }

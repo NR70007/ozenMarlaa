@@ -237,7 +237,7 @@ object CloudSpeech {
         "\\((?:(?:[a-z]+[ _-])?(?:music|inaudible|unintelligible|indistinct|laughter|laughs|laughing|applause|clapping|" +
             "noise|silence|crosstalk|cough(?:s|ing)?|sighs?|static|beep|chatter|foreign language|no speech)(?:[ _-][a-z]+)?|" +
             "(?:speaking in|speaking|in) (?:(?:an? )?foreign language|Hebrew|English|Arabic|Russian|French|Spanish|" +
-            "Amharic|German|Italian|Portuguese|Ukrainian|Chinese|Hindi|Mongolian))\\)",
+            "Amharic|German|Italian|Portuguese|Ukrainian|Chinese|Hindi|Mongolian|Korean))\\)",
         Pattern.CASE_INSENSITIVE,
     )
     private val manySpaces = unicodePattern("\\s{2,}")
@@ -260,7 +260,7 @@ object CloudSpeech {
     private val languageNames = mapOf(
         "he" to "Hebrew", "en" to "English", "ar" to "Arabic", "ru" to "Russian", "fr" to "French",
         "es" to "Spanish", "am" to "Amharic", "de" to "German", "it" to "Italian", "pt" to "Portuguese",
-        "uk" to "Ukrainian", "zh" to "Chinese", "hi" to "Hindi", "mn" to "Mongolian (in Mongolian Cyrillic letters)",
+        "uk" to "Ukrainian", "zh" to "Chinese", "hi" to "Hindi", "mn" to "Mongolian (in Mongolian Cyrillic letters)", "ko" to "Korean",
     )
 }
 
