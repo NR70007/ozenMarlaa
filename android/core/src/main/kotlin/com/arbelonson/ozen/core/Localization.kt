@@ -186,14 +186,28 @@ object Localization {
     }
 }
 
+/**
+ * The name the app goes by on the screen. The texts say "Ozen"; a build
+ * under another name (MARLAA) sets it once at start, and every text shows
+ * that name instead.
+ */
+object AppName {
+    const val ORIGINAL = "Ozen"
+
+    @Volatile
+    var shown: String = ORIGINAL
+}
+
+private fun named(text: String): String = if (AppName.shown == AppName.ORIGINAL) text else text.replace(AppName.ORIGINAL, AppName.shown)
+
 fun tr(hebrew: String, english: String): String = tr(hebrew, english, Localization.language)
 
 fun tr(hebrew: String, english: String, language: UILanguage): String = readingInOrder(
     keepingAddressesInOrder(
         when (language) {
             UILanguage.Hebrew -> hebrew
-            UILanguage.English -> english
-            else -> TranslationTable.lookup(english, language) ?: english
+            UILanguage.English -> named(english)
+            else -> named(TranslationTable.lookup(english, language) ?: english)
         },
         language,
     ),
@@ -212,8 +226,8 @@ fun tr(hebrewTemplate: String, englishTemplate: String, args: List<String>): Str
 fun tr(hebrewTemplate: String, englishTemplate: String, args: List<String>, language: UILanguage): String {
     val template = when (language) {
         UILanguage.Hebrew -> hebrewTemplate
-        UILanguage.English -> englishTemplate
-        else -> TranslationTable.lookup(englishTemplate, language) ?: englishTemplate
+        UILanguage.English -> named(englishTemplate)
+        else -> named(TranslationTable.lookup(englishTemplate, language) ?: englishTemplate)
     }
     return readingInOrder(substitutingPlaceholders(keepingAddressesInOrder(template, language), args), language)
 }

@@ -3,6 +3,7 @@ package com.arbelonson.ozen
 import android.app.Application
 import android.os.Debug
 import android.text.format.DateFormat
+import com.arbelonson.ozen.core.AppName
 import com.arbelonson.ozen.core.ClockFormat
 import com.arbelonson.ozen.core.CloudHTTP
 import com.arbelonson.ozen.core.PhoneModelPartialCleanup
@@ -28,6 +29,7 @@ class OzenApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppName.shown = "MARLAA"
         ClockFormat.phoneUses24Hours = { DateFormat.is24HourFormat(this) }
         Thread({ PhoneModelPartialCleanup.removeStale(filesDir, System.currentTimeMillis()) }, "ozen-part-cleanup").start()
         Thread({ runCatching { TranslationTable.table(StartCaptionsRequest.appLanguage(settings)) } }, "ozen-translations").start()

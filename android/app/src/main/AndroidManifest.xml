@@ -29,7 +29,7 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="Marlaa"
+        android:label="MARLAA"
         android:supportsRtl="true"
         android:theme="@style/Theme.Ozen">
         <activity
@@ -66,7 +66,7 @@
             android:name=".CaptionsTileService"
             android:exported="true"
             android:icon="@drawable/ic_listening"
-            android:label="Marlaa"
+            android:label="MARLAA"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
