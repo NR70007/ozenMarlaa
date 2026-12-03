@@ -33,7 +33,7 @@ class CaptionThemeTest {
         val theme = CaptionTheme.of(Theme.Light, systemDark = true)
         assertEquals(Color.White, theme.background)
         assertEquals(Color(0xFF0E1220), theme.text)
-        assertEquals(Color(0xFF2E4FE0), theme.numberText)
+        assertEquals(Color(0xFF2846CC), theme.numberText)
         assertTrue(theme.isLight)
     }
 

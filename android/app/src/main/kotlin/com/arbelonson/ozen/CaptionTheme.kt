@@ -44,12 +44,13 @@ data class CaptionTheme(
                 chrome = NUMBER_YELLOW,
                 isLight = false,
             )
-            // The MARLAA design's ink, grey and indigo on white.
+            // The MARLAA design's ink and indigo on white, the indigo a shade
+            // deeper than the brand's so numbers keep 7 to 1 like the words.
             Theme.Light -> CaptionTheme(
                 background = Color.White,
                 text = Color(0xFF0E1220),
-                pendingText = Color(0xFF5E6577),
-                numberText = Color(0xFF2E4FE0),
+                pendingText = Color(0xFF0E1220).copy(alpha = 0.78f),
+                numberText = Color(0xFF2846CC),
                 chrome = Color(0xFF0E1220),
                 isLight = true,
             )
