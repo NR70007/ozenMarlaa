@@ -414,8 +414,15 @@ private fun CaptionLineContent(
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (speaker != null && line.showsSpeaker) SpeakerLabel(speaker, line.speakerCluster, line.speakerSlot, display.fontSize, look)
             CaptionLineWords(line, display, look, doubtful, spoken, colour, onLayout, layout, actions, speaker)
+            line.keyIdea?.let { KeyIdea(it, display.fontSize, look) }
         }
     }
+}
+
+/** The line's key idea from Gemini, smaller and in the number colour, under its words. */
+@Composable
+private fun KeyIdea(text: String, captionSize: Double, look: CaptionTheme) {
+    Text("→ $text", color = look.numberText, fontSize = maxOf(16.0, captionSize * 0.7).sp, fontWeight = FontWeight.SemiBold)
 }
 
 /**

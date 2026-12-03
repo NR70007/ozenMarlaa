@@ -46,6 +46,8 @@ data class TranscriptSegment(
      * computer, doesn't re-judge the lines written before it.
      */
     val scoredBy: CaptionConfidence.Scorer? = null,
+    /** The line's key idea in a short sentence, from Gemini's rewrite (see `GeminiRefine`); null for none. */
+    val keyIdea: String? = null,
 ) {
     /**
      * Final because the engine said so, not by `commitStale`'s guess:

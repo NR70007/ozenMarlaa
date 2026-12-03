@@ -2799,6 +2799,20 @@ class CaptionPipeline(
     }
 
     /**
+     * Gemini's rewrite of a finished line (see `GeminiRefine`): its words
+     * and key idea, only while the line still says [heard], what was sent.
+     * A line fixed by hand meanwhile, or written again, keeps its words.
+     */
+    fun refine(id: UUID, heard: String, text: String, keyIdea: String?): Boolean {
+        val index = segments.indexOfLast { it.id == id }
+        if (index < 0 || !segments[index].isCommitted || segments[index].text != heard) return false
+        setSegment(index, segments[index].copy(text = text, keyIdea = keyIdea))
+        keywordHitSegmentIDs = if (keywordMatcher.matches(text).isEmpty()) keywordHitSegmentIDs - id else keywordHitSegmentIDs + id
+        onCaptionsChanged?.invoke()
+        return true
+    }
+
+    /**
      * Lines put in place as if they had been heard, as the iPhone's
      * `seedForScreenshots` does, for the screen tour and the caption
      * screen's device tests: a line only drawn on the screen can't take a

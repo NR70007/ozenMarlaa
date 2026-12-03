@@ -58,6 +58,8 @@ data class CaptionLine(
     val showsSpeaker: Boolean = false,
     /** Laid out from the right, as `CaptionLayout.readsRightToLeft` says for its words, as on the iPhone. */
     val rightToLeft: Boolean = true,
+    /** Its key idea in a short sentence, from Gemini (see `CaptionRefiner`), drawn under it. */
+    val keyIdea: String? = null,
 )
 
 /** When the words before a quiet stretch were last heard, and when talk picked up again. */
@@ -397,11 +399,14 @@ object CaptionState {
             val old = drawnBefore(before, index, segment)
             val line = if (old != null && keeps(before, index, segment, sameShaping, unchanged)) {
                 if (old.starred == isStarred && old.conversation == savedIn && old.important == important &&
-                    old.speaker == speaker && old.speakerSlot == slot && old.showsSpeaker == showsSpeaker
+                    old.speaker == speaker && old.speakerSlot == slot && old.showsSpeaker == showsSpeaker && old.keyIdea == segment.keyIdea
                 ) {
                     old
                 } else {
-                    old.copy(starred = isStarred, conversation = savedIn, important = important, speaker = speaker, speakerSlot = slot, showsSpeaker = showsSpeaker)
+                    old.copy(
+                        starred = isStarred, conversation = savedIn, important = important, speaker = speaker, speakerSlot = slot, showsSpeaker = showsSpeaker,
+                        keyIdea = segment.keyIdea,
+                    )
                 }
             } else {
                 val shape = shaped[shapedAt++]
@@ -425,6 +430,7 @@ object CaptionState {
                     speakerSlot = slot,
                     showsSpeaker = showsSpeaker,
                     rightToLeft = shape.rightToLeft,
+                    keyIdea = segment.keyIdea,
                 )
                 val earlier = old ?: if (moved) (byId ?: before.associateBy { it.id }.also { byId = it })[segment.id] else null
                 earlier?.takeIf { it == made } ?: made

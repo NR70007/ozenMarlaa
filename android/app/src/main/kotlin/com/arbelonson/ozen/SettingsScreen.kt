@@ -550,6 +550,17 @@ private fun EngineSection(engineSettings: EngineSettings, current: AppSettings, 
         }
     }
     GroupFootnote(tr("שינוי המנוע מפעיל מחדש את ההאזנה. הכתוביות שכבר על המסך נשארות.", "Changing the engine restarts listening. Captions already on screen stay."))
+    val context = LocalContext.current
+    val refining by RefineSetting.enabled(context).collectAsStateWithLifecycle()
+    SettingsGroup {
+        item {
+            SettingSwitchRow(
+                tr("לתקן כל משפט ולהציג את הרעיון המרכזי שלו (Gemini)", "Correct each sentence and show its key idea (Gemini)"),
+                refining,
+                { RefineSetting.set(context, it) },
+            )
+        }
+    }
     if (modelsOnPhone || current.engine == TranscriptionEngineKind.WhisperKit || current.engine == TranscriptionEngineKind.AppleSpeech) {
         SettingsGroup(dividerInset = 56.dp) {
             item {

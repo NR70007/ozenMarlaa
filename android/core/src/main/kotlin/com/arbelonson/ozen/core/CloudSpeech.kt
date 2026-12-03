@@ -254,6 +254,9 @@ object CloudSpeech {
         "X-Title" to "Ozen",
     )
 
+    /** The language's English name, as the models are told it. */
+    fun languageName(languageCode: String): String = languageNames[languageCode] ?: languageCode
+
     private val languageNames = mapOf(
         "he" to "Hebrew", "en" to "English", "ar" to "Arabic", "ru" to "Russian", "fr" to "French",
         "es" to "Spanish", "am" to "Amharic", "de" to "German", "it" to "Italian", "pt" to "Portuguese",

@@ -1260,6 +1260,7 @@ class CaptionSession(
             }
             if (appIsActive && ScreenReader.isOn(context)) announce(tr("המודל מוכן, הכתוביות ממשיכות איתו", "The model is ready, captions continue with it"))
         }
+        refiner.consider(pipeline.segments, transcribing.languageCode)
         CaptionState.show(
             phase = pipeline.phase,
             engine = pipeline.activeEngineKind,
@@ -1442,6 +1443,11 @@ class CaptionSession(
         } else {
             null
         }
+
+    /** Finished lines written again by Gemini, with their key idea (see `CaptionRefiner`). */
+    private val refiner by lazy {
+        CaptionRefiner(context, cloudKeys, scope, apply = { id, heard, result -> pipeline.refine(id, heard, result.text, result.keyIdea) })
+    }
 
     private val builtInRefusal = BuiltInRefusal()
     private val onlineRefusal = BuiltInRefusal()

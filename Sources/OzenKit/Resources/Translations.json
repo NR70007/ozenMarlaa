@@ -1224,7 +1224,8 @@
   "Merge": "አዋህድ",
   "No voice reads this writing, so the text can’t be played aloud.": "ይህን ጽሑፍ የሚያነብ ድምጽ ስለሌለ ጽሑፉን ጮኽ ብሎ ማጫወት አይቻልም።",
   "This phone doesn’t have enough memory for this model": "ይህ ስልክ ለዚህ ሞዴል በቂ ማህደረ ትውስታ የለውም",
-  "Tap to choose a lighter model": "ቀለል ያለ ሞዴል ለመምረጥ ይንኩ"
+  "Tap to choose a lighter model": "ቀለል ያለ ሞዴል ለመምረጥ ይንኩ",
+  "Correct each sentence and show its key idea (Gemini)": "እያንዳንዱን ዓረፍተ ነገር ማረም እና ዋናውን ሐሳብ ማሳየት (Gemini)"
  },
  "arabic": {
   "Notifications are off": "الإشعارات متوقفة",
@@ -2451,7 +2452,8 @@
   "Merge": "دمج",
   "No voice reads this writing, so the text can’t be played aloud.": "لا يوجد صوت يقرأ هذه الكتابة، لذا لا يمكن تشغيل النص بصوت عالٍ.",
   "This phone doesn’t have enough memory for this model": "لا توجد في هذا الهاتف ذاكرة كافية لهذا النموذج",
-  "Tap to choose a lighter model": "المسوا لاختيار نموذج أخف"
+  "Tap to choose a lighter model": "المسوا لاختيار نموذج أخف",
+  "Correct each sentence and show its key idea (Gemini)": "تصحيح كل جملة وإظهار فكرتها الرئيسية (Gemini)"
  },
  "chineseSimplified": {
   "Notifications are off": "通知已关闭",
@@ -3678,7 +3680,8 @@
   "Merge": "合并",
   "No voice reads this writing, so the text can’t be played aloud.": "没有可朗读这种文字的语音，因此无法朗读该文本。",
   "This phone doesn’t have enough memory for this model": "这部手机的内存不足以运行此模型",
-  "Tap to choose a lighter model": "点按选择更轻量的模型"
+  "Tap to choose a lighter model": "点按选择更轻量的模型",
+  "Correct each sentence and show its key idea (Gemini)": "纠正每句话并显示其要点（Gemini）"
  },
  "french": {
   "Notifications are off": "Les notifications sont désactivées",
@@ -4905,7 +4908,8 @@
   "Merge": "Fusionner",
   "No voice reads this writing, so the text can’t be played aloud.": "Aucune voix ne lit cette écriture, le texte ne peut donc pas être lu à voix haute.",
   "This phone doesn’t have enough memory for this model": "Ce téléphone n’a pas assez de mémoire pour ce modèle",
-  "Tap to choose a lighter model": "Touchez pour choisir un modèle plus léger"
+  "Tap to choose a lighter model": "Touchez pour choisir un modèle plus léger",
+  "Correct each sentence and show its key idea (Gemini)": "Corriger chaque phrase et afficher son idée principale (Gemini)"
  },
  "german": {
   "Notifications are off": "Benachrichtigungen sind aus",
@@ -6132,7 +6136,8 @@
   "Merge": "Zusammenführen",
   "No voice reads this writing, so the text can’t be played aloud.": "Keine Stimme liest diese Schrift, deshalb kann der Text nicht vorgelesen werden.",
   "This phone doesn’t have enough memory for this model": "Dieses Telefon hat nicht genug Arbeitsspeicher für dieses Modell",
-  "Tap to choose a lighter model": "Tippen, um ein leichteres Modell zu wählen"
+  "Tap to choose a lighter model": "Tippen, um ein leichteres Modell zu wählen",
+  "Correct each sentence and show its key idea (Gemini)": "Jeden Satz korrigieren und seinen Kerngedanken zeigen (Gemini)"
  },
  "hindi": {
   "Notifications are off": "सूचनाएँ बंद हैं",
@@ -7359,7 +7364,8 @@
   "Merge": "मिलाएं",
   "No voice reads this writing, so the text can’t be played aloud.": "इस लिपि को पढ़ने वाली कोई आवाज़ नहीं है, इसलिए यह टेक्स्ट बोलकर नहीं सुनाया जा सकता।",
   "This phone doesn’t have enough memory for this model": "इस फ़ोन में इस मॉडल के लिए पर्याप्त मेमोरी नहीं है",
-  "Tap to choose a lighter model": "हल्का मॉडल चुनने के लिए टैप करें"
+  "Tap to choose a lighter model": "हल्का मॉडल चुनने के लिए टैप करें",
+  "Correct each sentence and show its key idea (Gemini)": "हर वाक्य को सुधारें और उसका मुख्य विचार दिखाएँ (Gemini)"
  },
  "mongolian": {
   "Notifications are off": "Мэдэгдэл унтарсан байна",
@@ -8586,7 +8592,8 @@
   "Merge": "Нэгтгэх",
   "No voice reads this writing, so the text can’t be played aloud.": "Энэ бичгийг унших дуу хоолой алга тул текстийг чангаар тоглуулах боломжгүй.",
   "This phone doesn’t have enough memory for this model": "Энэ утсанд энэ загварт хүрэлцэх санах ой алга",
-  "Tap to choose a lighter model": "Хөнгөн загвар сонгохын тулд дарна уу"
+  "Tap to choose a lighter model": "Хөнгөн загвар сонгохын тулд дарна уу",
+  "Correct each sentence and show its key idea (Gemini)": "Өгүүлбэр бүрийг засаж, гол санааг нь харуулах (Gemini)"
  },
  "portuguese": {
   "Notifications are off": "As notificações estão desativadas",
@@ -9813,7 +9820,8 @@
   "Merge": "Unir",
   "No voice reads this writing, so the text can’t be played aloud.": "Nenhuma voz lê esta escrita, por isso o texto não pode ser lido em voz alta.",
   "This phone doesn’t have enough memory for this model": "Este telemóvel não tem memória suficiente para este modelo",
-  "Tap to choose a lighter model": "Toque para escolher um modelo mais leve"
+  "Tap to choose a lighter model": "Toque para escolher um modelo mais leve",
+  "Correct each sentence and show its key idea (Gemini)": "Corrigir cada frase e mostrar a ideia principal (Gemini)"
  },
  "russian": {
   "Notifications are off": "Уведомления отключены",
@@ -11040,7 +11048,8 @@
   "Merge": "Объединить",
   "No voice reads this writing, so the text can’t be played aloud.": "Нет голоса, который читает это письмо, поэтому текст нельзя озвучить.",
   "This phone doesn’t have enough memory for this model": "На этом телефоне недостаточно памяти для этой модели",
-  "Tap to choose a lighter model": "Нажмите, чтобы выбрать модель полегче"
+  "Tap to choose a lighter model": "Нажмите, чтобы выбрать модель полегче",
+  "Correct each sentence and show its key idea (Gemini)": "Исправлять каждое предложение и показывать его главную мысль (Gemini)"
  },
  "spanish": {
   "Notifications are off": "Las notificaciones están desactivadas",
@@ -12267,7 +12276,8 @@
   "Merge": "Combinar",
   "No voice reads this writing, so the text can’t be played aloud.": "Ninguna voz lee esta escritura, así que el texto no se puede leer en voz alta.",
   "This phone doesn’t have enough memory for this model": "Este teléfono no tiene suficiente memoria para este modelo",
-  "Tap to choose a lighter model": "Toca para elegir un modelo más ligero"
+  "Tap to choose a lighter model": "Toca para elegir un modelo más ligero",
+  "Correct each sentence and show its key idea (Gemini)": "Corregir cada frase y mostrar su idea principal (Gemini)"
  },
  "ukrainian": {
   "Notifications are off": "Сповіщення вимкнено",
@@ -13494,6 +13504,7 @@
   "Merge": "Об’єднати",
   "No voice reads this writing, so the text can’t be played aloud.": "Немає голосу, який читає це письмо, тому текст не можна озвучити.",
   "This phone doesn’t have enough memory for this model": "На цьому телефоні недостатньо пам’яті для цієї моделі",
-  "Tap to choose a lighter model": "Натисніть, щоб вибрати легшу модель"
+  "Tap to choose a lighter model": "Натисніть, щоб вибрати легшу модель",
+  "Correct each sentence and show its key idea (Gemini)": "Виправляти кожне речення й показувати його головну думку (Gemini)"
  }
 }
