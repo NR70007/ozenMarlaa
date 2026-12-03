@@ -44,6 +44,7 @@ fun ToolbarButton(
     modifier: Modifier = Modifier,
     selected: Boolean = false,
     enabled: Boolean = true,
+    prominent: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     Column(
@@ -57,10 +58,10 @@ fun ToolbarButton(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Box(
-            Modifier.size(width = 56.dp, height = 32.dp).clip(CircleShape).background(if (selected) colors.secondaryContainer else Color.Transparent),
+            Modifier.size(width = 56.dp, height = 32.dp).clip(CircleShape).background(if (prominent) colors.primary else if (selected) colors.secondaryContainer else Color.Transparent),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant)
+            Icon(icon, contentDescription = null, tint = if (prominent) colors.onPrimary else if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant)
         }
         Text(label, style = MaterialTheme.typography.labelMedium, color = if (selected) colors.onSurface else colors.onSurfaceVariant, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 12.sp))
     }

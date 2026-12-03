@@ -32,8 +32,8 @@ class CaptionThemeTest {
     fun `black on white has deep blue numbers and a light screen`() {
         val theme = CaptionTheme.of(Theme.Light, systemDark = true)
         assertEquals(Color.White, theme.background)
-        assertEquals(Color.Black, theme.text)
-        assertEquals(Color(red = 0f, green = 0.25f, blue = 0.7f), theme.numberText)
+        assertEquals(Color(0xFF0E1220), theme.text)
+        assertEquals(Color(0xFF2E4FE0), theme.numberText)
         assertTrue(theme.isLight)
     }
 

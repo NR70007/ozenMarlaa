@@ -1204,6 +1204,7 @@ private fun CaptionScreen(
             .padding(horizontal = OzenSpacing.Page, vertical = OzenSpacing.Page),
         verticalArrangement = Arrangement.spacedBy(OzenSpacing.Page),
     ) {
+        AnimatedVisibility(visible = !hidden) { MarlaaHeader(look) }
         BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = OzenSpacing.Unit)) {
             // A few banners at once, at large text on a small phone, took
             // all the room and left no line of the captions: past about
@@ -1422,7 +1423,8 @@ private fun CaptionScreen(
             // The labels grow with the phone's text size only so far: past that
             // the five would break a few letters to a line.
             val density = LocalDensity.current
-            Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
+            // A floating bar, as in the MARLAA design: white, rounded, lifted off the captions.
+            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(26.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
                 Column {
                     StatusLine(state.status, look, live = state.captionsRunning, onTap = onStatusTap)
                     CompositionLocalProvider(LocalDensity provides Density(density.density, minOf(density.fontScale, TOOLBAR_FONT_SCALE))) {
@@ -1446,6 +1448,7 @@ private fun CaptionScreen(
                                 onSay,
                                 Modifier.weight(toolbarShare(tr("להגיד", "Say"))).semantics { contentDescription = say },
                                 selected = state.speaking,
+                                prominent = !state.speaking,
                             )
                             ToolbarButton(Icons.Rounded.DeleteSweep, tr("ניקוי", "Clear"), { askingToClear = true }, Modifier.weight(toolbarShare(tr("ניקוי", "Clear"))), enabled = hasLines)
                             ToolbarButton(Icons.Rounded.Settings, tr("הגדרות", "Settings"), onSettings, Modifier.weight(toolbarShare(tr("הגדרות", "Settings"))))

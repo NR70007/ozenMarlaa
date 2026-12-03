@@ -24,7 +24,10 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LocalTextStyle
@@ -419,10 +422,18 @@ private fun CaptionLineContent(
     }
 }
 
-/** The line's key idea from Gemini, smaller and in the number colour, under its words. */
+/** The line's key idea from Gemini, as in the MARLAA design: a soft indigo card under its words, with a light bulb. */
 @Composable
 private fun KeyIdea(text: String, captionSize: Double, look: CaptionTheme) {
-    Text("→ $text", color = look.numberText, fontSize = maxOf(16.0, captionSize * 0.7).sp, fontWeight = FontWeight.SemiBold)
+    val card = if (look.isLight) Color(0xFFEEF2FF) else Color(0xFF1E2A55)
+    val ink = if (look.isLight) Color(0xFF1A2E8F) else Color(0xFFD5DDFF)
+    Row(
+        modifier = Modifier.fillMaxWidth().background(card, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(Icons.Rounded.Lightbulb, contentDescription = null, tint = ink, modifier = Modifier.size(maxOf(18.0, captionSize * 0.6).dp))
+        Text(text, color = ink, fontSize = maxOf(16.0, captionSize * 0.65).sp, fontWeight = FontWeight.SemiBold)
+    }
 }
 
 /**
