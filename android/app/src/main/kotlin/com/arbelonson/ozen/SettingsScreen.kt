@@ -543,7 +543,7 @@ private fun DisplaySection(settings: SettingsHolder, display: DisplayPreferences
 @Composable
 private fun EngineSection(engineSettings: EngineSettings, current: AppSettings, onCellularDownloads: (Boolean) -> Unit, modelsOnPhone: Boolean) {
     SectionHeader(tr("מנוע תמלול", "Transcription engine"))
-    val chosen = if (current.engine == TranscriptionEngineKind.AppleSpeech) TranscriptionEngineKind.WhisperKit else current.engine
+    val chosen = EngineSettings.shownEngine(current)
     SettingsGroup(modifier = Modifier.selectableGroup()) {
         for (kind in engineSettings.engines) {
             item { ChoiceRow(kind.displayName, engineSummary(kind, current.spokenLanguage), selected = chosen == kind) { engineSettings.chooseEngine(kind) } }

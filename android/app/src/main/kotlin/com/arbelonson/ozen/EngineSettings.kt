@@ -39,10 +39,14 @@ class EngineSettings(
 ) {
     private var beamRestart: Job? = null
 
-    val engines = listOf(TranscriptionEngineKind.WhisperKit, TranscriptionEngineKind.HomeServer, TranscriptionEngineKind.Cloud)
+    /**
+     * The phone's built-in recognition comes first: chosen here it is
+     * Google's online service, which writes Mongolian best.
+     */
+    val engines = listOf(TranscriptionEngineKind.AppleSpeech, TranscriptionEngineKind.Cloud, TranscriptionEngineKind.WhisperKit, TranscriptionEngineKind.HomeServer)
 
     val chosenEngine: TranscriptionEngineKind
-        get() = settings.current.value.engine.let { if (it == TranscriptionEngineKind.AppleSpeech) TranscriptionEngineKind.WhisperKit else it }
+        get() = shownEngine(settings.current.value)
 
     private val cloudIsTheEngine get() = settings.current.value.engine == TranscriptionEngineKind.Cloud
 
@@ -51,8 +55,12 @@ class EngineSettings(
     private val provider get() = settings.current.value.cloudProvider
 
     fun chooseEngine(kind: TranscriptionEngineKind) {
-        if (settings.current.value.engine == kind) return
-        settings.change { it.engine = kind }
+        val now = settings.current.value
+        if (now.engine == kind && (kind != TranscriptionEngineKind.AppleSpeech || now.allowServerFallbackForAppleSpeech)) return
+        settings.change {
+            it.engine = kind
+            if (kind == TranscriptionEngineKind.AppleSpeech) it.allowServerFallbackForAppleSpeech = true
+        }
         restart()
     }
 
@@ -336,6 +344,15 @@ class EngineSettings(
     }
 
     companion object {
+        /**
+         * The engine Settings shows as chosen: the built-in recognition only
+         * when picked there (online); on the phone alone it only stands in
+         * for the phone's model.
+         */
+        fun shownEngine(settings: AppSettings): TranscriptionEngineKind = settings.engine.let {
+            if (it == TranscriptionEngineKind.AppleSpeech && !settings.allowServerFallbackForAppleSpeech) TranscriptionEngineKind.WhisperKit else it
+        }
+
         const val BEAM_SETTLE_MILLIS = 1_000L
 
         fun cloudModelName(model: String): String =

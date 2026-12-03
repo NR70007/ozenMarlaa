@@ -59,11 +59,22 @@ class EngineSettingsTest {
     }
 
     @Test
-    fun `android offers the phone's own model, the home computer and the cloud, not apple's recognizer`() {
+    fun `android offers google's recognition first, then the cloud, the phone's own model and the home computer`() {
         assertEquals(
-            listOf(TranscriptionEngineKind.WhisperKit, TranscriptionEngineKind.HomeServer, TranscriptionEngineKind.Cloud),
+            listOf(TranscriptionEngineKind.AppleSpeech, TranscriptionEngineKind.Cloud, TranscriptionEngineKind.WhisperKit, TranscriptionEngineKind.HomeServer),
             engineSettings.engines,
         )
+    }
+
+    @Test
+    fun `choosing the built-in recognition in Settings makes it the online one, shown as chosen`() {
+        engineSettings.chooseEngine(TranscriptionEngineKind.AppleSpeech)
+        assertEquals(TranscriptionEngineKind.AppleSpeech, saved().engine)
+        assertTrue(saved().allowServerFallbackForAppleSpeech)
+        assertEquals(TranscriptionEngineKind.AppleSpeech, engineSettings.chosenEngine)
+        assertEquals(1, restarts)
+        engineSettings.chooseEngine(TranscriptionEngineKind.AppleSpeech)
+        assertEquals(1, restarts)
     }
 
     @Test

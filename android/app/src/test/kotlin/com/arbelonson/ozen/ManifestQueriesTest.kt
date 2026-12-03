@@ -16,5 +16,6 @@ class ManifestQueriesTest {
             (0 until actionNodes.length).map { (actionNodes.item(it) as org.w3c.dom.Element).getAttribute("android:name") }
         }
         assertTrue("android.intent.action.TTS_SERVICE" in actions, "queries lists $actions")
+        assertTrue("android.speech.RecognitionService" in actions, "queries lists $actions")
     }
 }

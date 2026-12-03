@@ -1421,7 +1421,11 @@ class CaptionSession(
      * Wi-Fi, never as the chosen engine.
      */
     private fun chosenSettings(): AppSettings = settings.current.value.let { saved ->
-        if (saved.engine == TranscriptionEngineKind.AppleSpeech) saved.copy().apply { engine = TranscriptionEngineKind.WhisperKit } else saved
+        if (saved.engine == TranscriptionEngineKind.AppleSpeech && !saved.allowServerFallbackForAppleSpeech) {
+            saved.copy().apply { engine = TranscriptionEngineKind.WhisperKit }
+        } else {
+            saved
+        }
     }
 
     /**
@@ -1432,10 +1436,15 @@ class CaptionSession(
     private suspend fun builtInLanguages(): List<String>? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) BuiltInSpeechEngine.installedLanguages(context) else null
 
-    private fun builtInEngine(): TranscriptionEngine? =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) BuiltInSpeechEngine(context, builtInRefusal) else null
+    private fun builtInEngine(online: Boolean = false): TranscriptionEngine? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            BuiltInSpeechEngine(context, if (online) onlineRefusal else builtInRefusal, online)
+        } else {
+            null
+        }
 
     private val builtInRefusal = BuiltInRefusal()
+    private val onlineRefusal = BuiltInRefusal()
     private var builtInInstalled: List<String>? = null
     private var builtInAsking: Job? = null
     private var builtInAskedForWait = false
@@ -2015,7 +2024,7 @@ class CaptionSession(
                 apiKey = { cloudKeys.read(provider) },
             )
         }
-        TranscriptionEngineKind.AppleSpeech -> builtInEngine() ?: phoneModelEngine(settings)
+        TranscriptionEngineKind.AppleSpeech -> builtInEngine(online = settings.allowServerFallbackForAppleSpeech) ?: phoneModelEngine(settings)
         TranscriptionEngineKind.WhisperKit -> phoneModelEngine(settings)
     }
 

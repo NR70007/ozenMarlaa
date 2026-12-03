@@ -1,5 +1,6 @@
 package com.arbelonson.ozen
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.media.AudioFormat
@@ -8,6 +9,7 @@ import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.speech.RecognitionListener
+import android.speech.RecognitionService
 import android.speech.RecognitionSupport
 import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
@@ -19,6 +21,7 @@ import com.arbelonson.ozen.core.EngineUnavailability
 import com.arbelonson.ozen.core.TranscriptToken
 import com.arbelonson.ozen.core.TranscriptionEngine
 import com.arbelonson.ozen.core.TranscriptionEngineKind
+import com.arbelonson.ozen.core.UILanguage
 import java.io.IOException
 import java.io.OutputStream
 import java.util.UUID
@@ -47,9 +50,19 @@ import kotlinx.coroutines.withTimeoutOrNull
  * with any engine, and two recorders never fight over the microphone. A
  * segmented session on that audio runs until the audio ends, each
  * segment one line, and a new session follows one that ends early.
+ *
+ * [online]: Google's recognition service instead, the one Chrome's Web
+ * Speech API uses, which sends the audio to Google and knows languages
+ * the phone has none installed for (Mongolian). It is chosen in Settings
+ * as an engine of its own. If that service won't read Ozen's audio
+ * through the pipe, it is asked to listen to the microphone itself.
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-class BuiltInSpeechEngine(private val context: Context, private val refusal: BuiltInRefusal = BuiltInRefusal()) : TranscriptionEngine {
+class BuiltInSpeechEngine(
+    private val context: Context,
+    private val refusal: BuiltInRefusal = BuiltInRefusal(),
+    private val online: Boolean = false,
+) : TranscriptionEngine {
     override val kind: TranscriptionEngineKind = TranscriptionEngineKind.AppleSpeech
 
     /** The recognizer's own name for the spoken language, from those installed on the phone; set by [prepare]. */
@@ -59,6 +72,12 @@ class BuiltInSpeechEngine(private val context: Context, private val refusal: Bui
         progress(EnginePreparationProgress(EnginePreparationProgress.Stage.CheckingSupport))
         refusal.reason?.let { why ->
             return EngineAvailability.unavailable(EngineUnavailability.Kind.LanguageNotSupportedOnDevice, "the recognizer refused Ozen's audio before: $why")
+        }
+        if (online) {
+            val available = withContext(Dispatchers.Main) { SpeechRecognizer.isRecognitionAvailable(context) }
+            if (!available) return EngineAvailability.unavailable(EngineUnavailability.Kind.LanguageNotSupportedOnDevice, "no speech recognition service on this phone")
+            languageTag = UILanguage.match(languageCode)?.speechVoiceCode ?: languageCode
+            return EngineAvailability.Available
         }
         val installed = installedLanguages(context)
             ?: return EngineAvailability.unavailable(EngineUnavailability.Kind.LanguageNotSupportedOnDevice, "no recognition on the phone alone")
@@ -80,6 +99,10 @@ class BuiltInSpeechEngine(private val context: Context, private val refusal: Bui
         var heardInSession = false
         var quickEnds = 0
         var reconnects = 0
+        // Online only: 0 reads Ozen's audio in one segmented session, 1 in
+        // sessions one after another, 2 lets the service hear the
+        // microphone itself; each is tried when the one before is refused.
+        var mode = 0
         lateinit var recognizer: SpeechRecognizer
         lateinit var listener: RecognitionListener
 
@@ -87,24 +110,52 @@ class BuiltInSpeechEngine(private val context: Context, private val refusal: Bui
         // Ozen's audio as it should: it isn't asked again until the app
         // starts afresh, and the wait for Wi-Fi comes back as before.
         fun refused(why: String) {
-            refusal.reason = why
-            close(BuiltInRecognitionStopped(why))
+            val reason = if (online) "$why (online, way $mode)" else why
+            refusal.reason = reason
+            close(BuiltInRecognitionStopped(reason))
         }
 
         fun connect() {
-            recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+            recognizer = if (online) {
+                googleService(context)?.let { SpeechRecognizer.createSpeechRecognizer(context, it) } ?: SpeechRecognizer.createSpeechRecognizer(context)
+            } else {
+                SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+            }
             recognizer.setRecognitionListener(listener)
         }
 
         fun startSession() {
+            session += 1
+            sessionStartedAt = SystemClock.elapsedRealtime()
+            heardInSession = false
+            if (online && mode >= 2) {
+                writing.getAndSet(null)?.let { runCatching { it.close() } }
+                reading?.let { runCatching { it.close() } }
+                reading = null
+                recognizer.startListening(intent(tag, null, segmented = false))
+                return
+            }
             val (readEnd, writeEnd) = ParcelFileDescriptor.createPipe()
             reading?.let { runCatching { it.close() } }
             reading = readEnd
             writing.getAndSet(ParcelFileDescriptor.AutoCloseOutputStream(writeEnd))?.let { runCatching { it.close() } }
-            session += 1
-            sessionStartedAt = SystemClock.elapsedRealtime()
-            heardInSession = false
-            recognizer.startListening(intent(tag, readEnd))
+            recognizer.startListening(intent(tag, readEnd, segmented = !online || mode == 0))
+        }
+
+        // The online service refused this way of listening: the next way,
+        // on a fresh recognizer.
+        fun nextWay(why: String) {
+            if (sessionEnded == session) return
+            sessionEnded = session
+            if (!online || mode >= 2) {
+                refused(why)
+                return
+            }
+            mode += 1
+            quickEnds = 0
+            recognizer.destroy()
+            connect()
+            startSession()
         }
 
         // Once the audio stops, a session that heard only silence ends
@@ -125,6 +176,11 @@ class BuiltInSpeechEngine(private val context: Context, private val refusal: Bui
             val quick = !heardInSession && SystemClock.elapsedRealtime() - sessionStartedAt < QUICK_END_MILLIS
             quickEnds = if (quick) quickEnds + 1 else 0
             if (quickEnds >= MAX_QUICK_ENDS) {
+                if (online && mode < 2) {
+                    sessionEnded = session - 1
+                    nextWay("the built-in recognition $why, $quickEnds times in a row at once")
+                    return
+                }
                 refused("the built-in recognition $why, $quickEnds times in a row at once")
                 return
             }
@@ -183,7 +239,7 @@ class BuiltInSpeechEngine(private val context: Context, private val refusal: Bui
                 when (BuiltInRecognition.sessionError(error)) {
                     BuiltInRecognition.SessionError.HeardNothing -> ended("heard nothing (error $error)")
                     BuiltInRecognition.SessionError.Race -> reconnect(error)
-                    BuiltInRecognition.SessionError.Refusal -> refused("the built-in recognition stopped with error $error")
+                    BuiltInRecognition.SessionError.Refusal -> nextWay("the built-in recognition stopped with error $error")
                 }
             }
 
@@ -233,22 +289,32 @@ class BuiltInSpeechEngine(private val context: Context, private val refusal: Bui
         }
     }
 
-    private fun intent(tag: String, audio: ParcelFileDescriptor) = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+    private fun intent(tag: String, audio: ParcelFileDescriptor?, segmented: Boolean) = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, tag)
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-        putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-        putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, audio)
-        putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
-        putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
-        putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, SAMPLE_RATE)
-        putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE)
+        putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, !online)
+        if (online) putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+        if (audio != null) {
+            putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, audio)
+            putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
+            putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+            putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, SAMPLE_RATE)
+        }
+        if (segmented) putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE)
     }
 
     private class BuiltInRecognitionStopped(message: String) : Exception(message)
 
     companion object {
         const val SAMPLE_RATE = 16_000
+
+        /** The Google app's recognition service, the one Chrome's Web Speech API uses; null when the phone lacks it. */
+        fun googleService(context: Context): ComponentName? =
+            context.packageManager.queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE), 0)
+                .map { it.serviceInfo }
+                .firstOrNull { it.packageName == "com.google.android.googlequicksearchbox" }
+                ?.let { ComponentName(it.packageName, it.name) }
         private const val QUICK_END_MILLIS = 1_000L
         private const val MAX_QUICK_ENDS = 5
         private const val SUPPORT_ASKS = 3
