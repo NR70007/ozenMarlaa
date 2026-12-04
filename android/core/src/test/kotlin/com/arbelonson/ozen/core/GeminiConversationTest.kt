@@ -44,4 +44,18 @@ class GeminiConversationTest {
         val prompt = GeminiRefine.prompt("mn", listOf("өмнөх"), "шинэ мөр", GeminiConversation.Topic("Эмнэлэг", listOf("эмч")), listOf("Болд"))
         assertTrue(prompt.contains("Эмнэлэг") && prompt.contains("эмч") && prompt.contains("Болд") && prompt.endsWith("шинэ мөр"), prompt)
     }
+
+    @Test
+    fun `several readings and the misheard words with the words meant are read, the likeliest first`() {
+        val topic = GeminiConversation.topic(
+            reply("""{"ideas":["Эмнэлэгт очих","Эмчид үзүүлэх","Эмнэлэгт очих"],"keywords":["эмч"],"fixes":[{"heard":"эмнэлгээр","meant":"эмнэлэгт"},{"heard":"эмч","meant":"эмч"},{"heard":"","meant":"x"}]}"""),
+        )!!
+        assertEquals(listOf("Эмнэлэгт очих", "Эмчид үзүүлэх"), topic.ideas)
+        assertEquals("Эмнэлэгт очих", topic.text)
+        assertEquals(listOf(GeminiConversation.Fix("эмнэлгээр", "эмнэлэгт")), topic.fixes)
+        val prompt = GeminiConversation.topicPrompt("mn", topic, listOf("мөр"))
+        assertTrue(prompt.contains("root") && prompt.contains("Эмчид үзүүлэх"), prompt)
+        val rewrite = GeminiRefine.prompt("mn", emptyList(), "мөр", topic)
+        assertTrue(rewrite.contains("эмнэлгээр → эмнэлэгт") && rewrite.contains("root"), rewrite)
+    }
 }

@@ -122,6 +122,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.arbelonson.ozen.core.GeminiConversation
 import com.arbelonson.ozen.core.AlertVibration
 import com.arbelonson.ozen.core.AppLanguage
 import com.arbelonson.ozen.core.AwayAlertsNotice
@@ -668,7 +669,7 @@ private fun OzenApp(
                             val topic by app.captions.conversationTopic.collectAsStateWithLifecycle()
                             CaptionScreen(
                                 screenState,
-                                topic = topic?.text,
+                                topic = topic,
                                 current.display,
                                 look,
                                 onStatusTap,
@@ -938,7 +939,7 @@ private fun PairingDialogs(pairing: PairingRequests) {
 @Composable
 private fun CaptionScreen(
     screen: State<CaptionScreenState>,
-    topic: String?,
+    topic: GeminiConversation.Topic?,
     display: DisplayPreferences,
     look: CaptionTheme,
     onStatusTap: () -> Unit,

@@ -26,12 +26,15 @@ object GeminiRefine {
 
     fun prompt(languageCode: String, before: List<String>, line: String, topic: GeminiConversation.Topic? = null, names: List<String> = emptyList()): String {
         val language = CloudSpeech.languageName(languageCode)
-        val about = topic?.let { "The conversation is about: ${it.text}. Words it turns on: ${it.keywords.joinToString(", ")}.\n" } ?: ""
+        val about = topic?.let { known ->
+            "The conversation may be about: ${known.ideas.joinToString(" / ")}. Words it turns on: ${known.keywords.joinToString(", ")}.\n" +
+                (if (known.fixes.isEmpty()) "" else "Words misheard so far, and what was meant: ${known.fixes.joinToString(", ") { "${it.heard} → ${it.meant}" }}.\n")
+        } ?: ""
         val known = VocabularyHints.normalized(names).take(50).takeIf { it.isNotEmpty() }?.let { "Names and words that may come up: ${it.joinToString(", ")}.\n" } ?: ""
         val context = about + known + (if (before.isEmpty()) "" else "Earlier lines, for context only:\n" + before.joinToString("\n") + "\n") + (if (about.isEmpty() && known.isEmpty() && before.isEmpty()) "" else "\n")
         return "These are live speech-recognition captions of a conversation in $language, shown to a deaf reader. " +
-            "Rewrite the NEW line in $language with punctuation, fixing words the recognizer obviously misheard, " +
-            "using what the conversation is about to tell which word was meant. " +
+            "Rewrite the NEW line in $language with punctuation, fixing words the recognizer misheard, " +
+            "using what the conversation is about to tell which word was meant. ${GeminiConversation.MISHEARING} " +
             "Do not translate, summarise, shorten or add anything, and keep every number, name and time. " +
             "Then give the line's key idea in one short $language sentence, only if the line is long or hard to follow; otherwise leave it empty. " +
             "Reply only with JSON: {\"text\": \"...\", \"key\": \"...\"}.\n\n" +
